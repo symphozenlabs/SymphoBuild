@@ -13,6 +13,7 @@
 		aspect?: number;
 		priority?: boolean;
 		class?: string;
+		style?: string;
 		imgClass?: string;
 		alt?: string;
 		maxWidth?: number;
@@ -23,6 +24,7 @@
 		aspect,
 		priority = false,
 		class: className = '',
+		style,
 		imgClass = '',
 		alt,
 		maxWidth
@@ -34,6 +36,7 @@
 
 <div
 	class={cx('relative overflow-hidden bg-limestone-300/60', className)}
+	{style}
 	style:background-image={image?.lqip && !loaded ? `url(${image.lqip})` : undefined}
 	style:background-size="cover"
 >

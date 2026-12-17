@@ -111,7 +111,7 @@
 				size="md"
 			/>
 			<div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-				{#each s.relatedProjects as p, i (p._id)}<ProjectCard project={p} index={i} />{/each}
+				{#each s.relatedProjects as p (p._id)}<ProjectCard project={p} />{/each}
 			</div>
 		</section>
 	{/if}

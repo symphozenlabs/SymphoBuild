@@ -74,10 +74,7 @@ export const siteSettings: SeedDoc = {
 			'Spacecraft Associates — Design-led construction & real estate',
 			'Apartments, villas, plots and commercial spaces designed, approved and built by one accountable team. Book a consultation or a site visit with Spacecraft Associates.'
 		),
-		image: img(
-			'og_default',
-			'Illustrated residential tower at dusk — Spacecraft Associates placeholder share image'
-		)
+		image: img('ramya_exterior_day')
 	}
 };
 
@@ -89,12 +86,12 @@ export const navigation: SeedDoc = {
 			_key: k(),
 			label: 'Projects',
 			href: '/projects',
-			description: 'Apartments, villas, plots and workplaces',
+			description: 'Homes and workplaces, designed and built',
 			children: [
-				{ _key: k(), label: 'Ongoing projects', href: '/projects?status=ongoing' },
-				{ _key: k(), label: 'Ready to move', href: '/projects?status=ready' },
-				{ _key: k(), label: 'Upcoming launches', href: '/projects?status=upcoming' },
-				{ _key: k(), label: 'Plotted developments', href: '/projects?type=plotted' }
+				{ _key: k(), label: 'All projects', href: '/projects' },
+				{ _key: k(), label: 'Residences', href: '/projects?type=villa' },
+				{ _key: k(), label: 'Commercial interiors', href: '/projects?type=commercial' },
+				{ _key: k(), label: 'Photo gallery', href: '/gallery' }
 			]
 		},
 		{
@@ -194,7 +191,7 @@ export const homePage: SeedDoc = {
 			'consultation'
 		),
 		mediaMode: 'scene',
-		image: img('hero_tower', 'Placeholder illustration of a mid-rise residential tower at dusk'),
+		image: img('ramya_exterior_dusk'),
 		coordinatesLabel: '11.0003° N · 76.9748° E'
 	},
 	about: {
@@ -205,19 +202,21 @@ export const homePage: SeedDoc = {
 		cta: cta('More about us', '/about', 'ghost'),
 		focusAreas: [
 			{
+				_type: 'focusArea',
 				_key: k(),
 				label: 'Residential',
 				title: 'Homes that reflect your vision',
 				text: 'Every home deserves a design that is personal, purposeful, and built to last.\n\nAt Spacecraft Associates, we combine architectural creativity with practical construction knowledge to guide your project from concept to completion.',
-				image: img('terracotta_house', 'Placeholder illustration of a contemporary villa at night'),
+				image: img('ramanan_exterior'),
 				cta: cta('Explore residential projects', '/projects', 'ghost')
 			},
 			{
+				_type: 'focusArea',
 				_key: k(),
 				label: 'Commercial',
 				title: 'Commercial spaces that make an impression',
 				text: 'We design distinctive commercial environments that bring together architecture, brand identity, functionality, and visual impact.\n\nFrom retail facades and showrooms to restaurants and interior environments, our work transforms commercial spaces into memorable experiences.',
-				image: img('meridian_works', 'Placeholder illustration of a commercial building at dusk'),
+				image: img('office_meeting'),
 				cta: cta('View commercial work', '/projects?type=commercial', 'ghost')
 			}
 		]
@@ -229,14 +228,16 @@ export const homePage: SeedDoc = {
 		stat(3.6, 'Million sq ft built', 'M', '', 1),
 		stat(9, 'Active projects on site')
 	],
-	projectsHeading: 'Selected addresses',
+	projectsHeading: 'Homes on our drawing board',
 	projectsIntro:
-		'Each project is planned around its street, its light and the people who will live there — then documented from soil report to handover file.',
+		'Three residences designed by our studio, from the street elevation to the last bedroom.',
+	workHeading: 'Built and photographed on site.',
+	workIntro:
+		'Kitchens, ceilings, stairs and joinery from homes and offices we have finished, as our team photographed them.',
 	featuredProjects: refs([
-		'project.tamarind-court',
-		'project.sage-residences',
-		'project.meridian-works',
-		'project.palm-grid-enclave'
+		'project.dr-ramya-residence',
+		'project.ramanan-residence',
+		'project.vijay-residence'
 	]),
 	servicesHeading: 'One studio, every stage of the build.',
 	servicesIntro:

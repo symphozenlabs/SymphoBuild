@@ -4,6 +4,7 @@
 	import AboutStudio from '$lib/components/home/AboutStudio.svelte';
 	import StatsBand from '$lib/components/home/StatsBand.svelte';
 	import FeaturedProjects from '$lib/components/home/FeaturedProjects.svelte';
+	import BuiltWork from '$lib/components/home/BuiltWork.svelte';
 	import ServicesIndex from '$lib/components/home/ServicesIndex.svelte';
 	import Pillars from '$lib/components/home/Pillars.svelte';
 	import Testimonials from '$lib/components/home/Testimonials.svelte';
@@ -36,6 +37,10 @@
 		intro={home.projectsIntro}
 		projects={home.featuredProjects}
 	/>
+{/if}
+
+{#if home.work?.length}
+	<BuiltWork heading={home.workHeading} intro={home.workIntro} items={home.work} />
 {/if}
 
 {#if home.services?.length}

@@ -33,9 +33,9 @@
 					<div class="overflow-hidden">
 						<Img
 							image={s.heroImage}
-							aspect={i === 0 ? 4 / 3 : 16 / 9}
+							aspect={i === 0 ? 4 / 3 : 3 / 2}
 							sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
-							class={i === 0 ? 'aspect-[4/3] h-full' : 'aspect-video'}
+							class={i === 0 ? 'aspect-[4/3] h-full' : 'aspect-[3/2]'}
 							imgClass="transition-transform duration-[1400ms] ease-out-expo group-hover:scale-105"
 						/>
 					</div>

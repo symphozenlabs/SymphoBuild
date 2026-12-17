@@ -8,6 +8,7 @@
 
 /** Bump when the film files are re-encoded so browsers and CDNs fetch the new versions. */
 const VERSION = '2026-11-07';
+const PREVIEW_VERSION = '2026-12-17b';
 
 export const FILM = {
 	duration: 35.166,
@@ -49,6 +50,14 @@ export type FilmVariant = (typeof VARIANTS)[number]['id'];
 
 export const segmentSrc = (variant: FilmVariant, index: number) =>
 	`/hero/film/${variant}/${index + 1}.mp4?v=${VERSION}`;
+
+/**
+ * The preview copy: 1280×720, compressed harder than the HD versions, a keyframe every 6 frames
+ * (made by assets-src/hero-video/preview.sh). It downloads a step ahead of HD, so the film follows
+ * the scroll from the start, and it stands in only for parts whose HD version is still on its way.
+ */
+export const previewSrc = (index: number) =>
+	`/hero/film/preview/${index + 1}.mp4?v=${PREVIEW_VERSION}`;
 
 /** Widest the film is drawn, in device pixels, at which 720p still looks as sharp as 1080p. */
 const MAX_720_WIDTH = 1400;
@@ -119,8 +128,8 @@ export function loadOrder(time: number): number[] {
 	return [...all.slice(first), ...all.slice(0, first).reverse()];
 }
 
-/** Seconds of film that play while the hero itself scrolls away. */
-export const HERO_SPAN = 1.2;
+/** Seconds of film that play while the hero and the process introduction scroll past. */
+export const HERO_SPAN = 2.6;
 
 /** Film window (seconds) for each Sanity process stage. */
 export const STAGE_WINDOWS: Record<string, readonly [number, number]> = {
@@ -145,8 +154,6 @@ export const STILLS = [
 	{ src: '/hero/stage-6.jpg', at: 28.7 },
 	{ src: '/hero/stage-7.jpg', at: 35.0 }
 ] as const;
-
-const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 export type FilmWindow = readonly [number, number];
 
@@ -176,17 +183,44 @@ export function stepWindows(stages: readonly (string | undefined)[]): FilmWindow
 	return starts.map((a, i) => [a, i + 1 < n ? starts[i + 1] : Math.max(last, a)]);
 }
 
-/** Film time (seconds) for the current scroll position. */
-export function filmTime(opts: {
-	heroProgress: number;
-	index: number;
-	frac: number;
+/** A scroll position (px from the top of the document) and the film time it shows. */
+export type Anchor = readonly [y: number, time: number];
+
+/**
+ * Pins the film to the page: the top of the story shows the first frame, each step starts its
+ * window as it reaches the reading line, and the film ends just as the stage scrolls away. The
+ * film moves steadily in between, so every bit of scrolling through the story moves the picture.
+ */
+export function scrollAnchors(layout: {
+	/** Scroll position where the story starts. */
+	top: number;
+	/** Scroll position of the last frame: where the sticky stage lets go. */
+	end: number;
+	/** Scroll position at which each step becomes the active one. */
+	steps: readonly number[];
 	windows: readonly FilmWindow[];
-}): number {
-	const win = opts.windows[opts.index];
-	if (opts.index < 0 || !win) return clamp01(opts.heroProgress) * HERO_SPAN;
-	const [a, b] = win;
-	return a + (b - a) * clamp01(opts.frac);
+}): Anchor[] {
+	const { top, steps, windows } = layout;
+	const anchors: Anchor[] = [[top, 0]];
+	steps.forEach((y, i) => {
+		if (windows[i]) anchors.push([Math.max(y, anchors[i][0] + 1), windows[i][0]]);
+	});
+	const last = windows.at(-1)?.[1] ?? HERO_SPAN;
+	anchors.push([Math.max(layout.end, anchors[anchors.length - 1][0] + 1), last]);
+	return anchors;
+}
+
+/** Film time (seconds) at a scroll position. */
+export function filmTimeAt(y: number, anchors: readonly Anchor[]): number {
+	if (y <= anchors[0][0]) return anchors[0][1];
+	for (let i = 1; i < anchors.length; i++) {
+		const [y1, t1] = anchors[i];
+		if (y < y1) {
+			const [y0, t0] = anchors[i - 1];
+			return t0 + ((t1 - t0) * (y - y0)) / (y1 - y0);
+		}
+	}
+	return anchors[anchors.length - 1][1];
 }
 
 /** The still closest to a film time. */

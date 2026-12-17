@@ -127,12 +127,7 @@
 					)}
 					use:reveal={{ mode: 'mask' }}
 				>
-					<Img
-						image={sec.image}
-						aspect={4 / 5}
-						sizes="(min-width: 1024px) 50vw, 100vw"
-						class="aspect-[4/5]"
-					/>
+					<Img image={sec.image} sizes="(min-width: 1024px) 50vw, 100vw" class="max-h-[90svh]" />
 				</div>
 				<div
 					class={cx(
@@ -245,16 +240,23 @@
 			<ul class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
 				{#each sec.members ?? [] as m, i (m._id)}
 					<li class="group" use:reveal={{ delay: i * 80 }}>
-						<div class="overflow-hidden rounded-md">
-							<Img
-								image={m.photo}
-								aspect={3 / 4}
-								sizes="(min-width: 1024px) 20vw, 50vw"
-								class="aspect-[3/4]"
-								imgClass="grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0"
-							/>
-						</div>
-						<h3 class="mt-4 font-display text-xl">{m.name}</h3>
+						{#if m.photo}<div class="overflow-hidden rounded-md">
+								<Img
+									image={m.photo}
+									aspect={3 / 4}
+									sizes="(min-width: 1024px) 20vw, 50vw"
+									class="aspect-[3/4]"
+									imgClass="grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0"
+								/>
+							</div>{/if}
+						<h3
+							class={cx(
+								'font-display text-xl',
+								m.photo ? 'mt-4' : 'border-t border-ink-900/20 pt-5'
+							)}
+						>
+							{m.name}
+						</h3>
 						{#if m.role}<p class="font-mono text-label text-copper-600 uppercase">{m.role}</p>{/if}
 						{#if m.bio}<p class="mt-2 text-sm leading-relaxed text-ink-600">{m.bio}</p>{/if}
 					</li>
@@ -385,7 +387,12 @@
 	{:else if sec._type === 'locationsSection'}
 		<section class="container-page py-section-sm" aria-labelledby={hid}>
 			<SectionHeading id={hid} eyebrow={sec.eyebrow} heading={sec.heading} size="md" />
-			<ul class="mt-12 grid gap-px overflow-hidden rounded-md bg-ink-900/10 md:grid-cols-3">
+			<ul
+				class={cx(
+					'mt-12 grid gap-px overflow-hidden rounded-md bg-ink-900/10',
+					(sec.items?.length ?? 0) % 3 === 0 ? 'md:grid-cols-3' : 'md:grid-cols-2'
+				)}
+			>
 				{#each sec.items ?? [] as loc (loc._key)}
 					<li class="flex flex-col gap-3 bg-limestone-100 p-7">
 						<MapPin size={20} class="text-copper-600" aria-hidden="true" />
@@ -428,8 +435,8 @@
 	{:else if sec._type === 'projectsSection' && sec.projects?.length}
 		<section class="container-page py-section-sm" aria-labelledby={hid}>
 			<SectionHeading id={hid} eyebrow={sec.eyebrow} heading={sec.heading} size="md" />
-			<div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-				{#each sec.projects as p, i (p._id)}<ProjectCard project={p} index={i} />{/each}
+			<div class="mt-12 grid gap-10 sm:grid-cols-2">
+				{#each sec.projects as p (p._id)}<ProjectCard project={p} />{/each}
 			</div>
 		</section>
 	{:else if sec._type === 'guideListSection'}

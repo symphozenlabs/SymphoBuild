@@ -1,5 +1,5 @@
 import { body, h2, img, k, p, refs, seo, slug, ul } from './helpers.ts';
-import type { DemoImageName, SeedDoc } from './helpers.ts';
+import type { PhotoName, SeedDoc } from './helpers.ts';
 
 const step = (title: string, description: string, duration?: string) => ({
 	_key: k(),
@@ -14,8 +14,7 @@ type ServiceInput = {
 	icon: string;
 	order: number;
 	summary: string;
-	image: DemoImageName;
-	imageAlt: string;
+	image: PhotoName;
 	body: unknown[];
 	process: ReturnType<typeof step>[];
 	deliverables: string[];
@@ -33,7 +32,7 @@ function service(s: ServiceInput): SeedDoc {
 		icon: s.icon,
 		order: s.order,
 		summary: s.summary,
-		heroImage: img(s.image, s.imageAlt),
+		heroImage: img(s.image),
 		body: s.body,
 		process: s.process,
 		deliverables: s.deliverables,
@@ -52,8 +51,7 @@ export const services: SeedDoc[] = [
 		order: 1,
 		summary:
 			'Your home or building on your land — designed, approved, built and handed over under one fixed-scope agreement.',
-		image: 'site_structure',
-		imageAlt: 'Placeholder illustration of a building frame under construction at dusk',
+		image: 'curved_kitchen_hall',
 		interest: 'Build on my land',
 		body: body(
 			p(
@@ -97,7 +95,7 @@ export const services: SeedDoc[] = [
 			'Quality file with test reports',
 			'Owner’s manual & warranties'
 		],
-		projects: ['project.terracotta-house', 'project.sage-residences'],
+		projects: ['project.curved-stair-home', 'project.double-height-home'],
 		faqs: ['faq.construction-1', 'faq.construction-2']
 	}),
 	service({
@@ -107,8 +105,7 @@ export const services: SeedDoc[] = [
 		order: 2,
 		summary:
 			'Climate-aware plans, elevations and 3D walkthroughs that are designed to be built — and to be lived in.',
-		image: 'plan_villa',
-		imageAlt: 'Placeholder architectural floor plan drawing',
+		image: 'ramanan_exterior',
 		interest: 'Architecture & planning',
 		body: body(
 			p(
@@ -131,7 +128,7 @@ export const services: SeedDoc[] = [
 			'Working drawings',
 			'Approval drawings'
 		],
-		projects: ['project.terracotta-house'],
+		projects: ['project.dr-ramya-residence', 'project.ramanan-residence'],
 		faqs: ['faq.construction-2']
 	}),
 	service({
@@ -141,8 +138,7 @@ export const services: SeedDoc[] = [
 		order: 3,
 		summary:
 			'Interiors planned alongside the architecture, so joinery, lighting and services are coordinated before a wall goes up.',
-		image: 'interior_living',
-		imageAlt: 'Placeholder illustration of a warm, minimal living room',
+		image: 'ramya_living_tall',
 		interest: 'Interior design',
 		body: body(
 			p(
@@ -162,7 +158,7 @@ export const services: SeedDoc[] = [
 			'Itemised quotation',
 			'Installation & handover'
 		],
-		projects: ['project.sage-residences']
+		projects: ['project.vijay-residence', 'project.office-interior']
 	}),
 	service({
 		id: 'project-management',
@@ -171,8 +167,7 @@ export const services: SeedDoc[] = [
 		order: 4,
 		summary:
 			'Independent supervision of cost, quality and schedule for owners who are building with other contractors.',
-		image: 'site_foundation',
-		imageAlt: 'Placeholder illustration of foundation works on site',
+		image: 'curved_site_stair',
 		interest: 'Something else',
 		body: body(
 			p(
@@ -199,8 +194,7 @@ export const services: SeedDoc[] = [
 		order: 5,
 		summary:
 			'Itemised, drawing-based estimates so you know what the building will cost before you commit.',
-		image: 'plan_3bhk',
-		imageAlt: 'Placeholder architectural plan used for estimation',
+		image: 'site_rings_finish',
 		interest: 'Something else',
 		body: body(
 			p(
@@ -221,8 +215,7 @@ export const services: SeedDoc[] = [
 		order: 6,
 		summary:
 			'Preparation, filing and follow-up of planning, building and utility approvals — with a status update every week.',
-		image: 'office',
-		imageAlt: 'Placeholder illustration of an office building',
+		image: 'vijay_exterior_day',
 		interest: 'Plan approvals',
 		body: body(
 			p(
@@ -252,8 +245,7 @@ export const services: SeedDoc[] = [
 		order: 7,
 		summary:
 			'Due diligence, feasibility and development advice for landowners and buyers — including joint ventures.',
-		image: 'palm_grid',
-		imageAlt: 'Placeholder illustration of a plotted layout',
+		image: 'ramanan_driveway',
 		interest: 'Joint venture / landowner',
 		body: body(
 			p(
@@ -266,7 +258,6 @@ export const services: SeedDoc[] = [
 			step('Recommendation', 'Sale, joint venture or self-development — with the numbers.')
 		],
 		deliverables: ['Document review summary', 'Development feasibility', 'Recommendation report'],
-		projects: ['project.palm-grid-enclave'],
 		faqs: ['faq.landowner-1']
 	})
 ];

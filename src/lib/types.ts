@@ -148,17 +148,23 @@ export type InstagramFeed = {
 };
 
 export type ProjectStatus = 'upcoming' | 'ongoing' | 'completed' | 'ready';
+export type MediaKind = 'design' | 'built';
 export type PropertyType = 'apartment' | 'villa' | 'gatedCommunity' | 'commercial' | 'plotted';
 
 export type ProjectCard = {
 	_id: string;
 	title: string;
 	slug: string;
-	status: ProjectStatus;
+	status?: ProjectStatus | null;
+	mediaKind?: MediaKind | null;
 	propertyType: PropertyType;
 	tagline?: string;
-	location?: { locality?: string; city?: string };
+	location?: { locality?: string; city?: string } | null;
 	coverImage?: SanityImage;
+	/** The same view after dark; adds a day/dusk switch to the cover. */
+	coverDusk?: SanityImage | null;
+	/** First gallery pictures, only on the home page. */
+	preview?: SanityImage[] | null;
 	bedrooms?: number[];
 	areaRange?: { min?: number; max?: number };
 	priceDisplay?: string;
@@ -194,7 +200,11 @@ export type ProjectUpdate = {
 };
 
 export type ProjectDetail = ProjectCard & {
-	location?: ProjectCard['location'] & { address?: string; lat?: number; lng?: number };
+	location?: { locality?: string; city?: string } & {
+		address?: string;
+		lat?: number;
+		lng?: number;
+	};
 	gallery?: SanityImage[];
 	videoUrl?: string;
 	virtualTourUrl?: string;
@@ -356,6 +366,9 @@ export type HomePage = {
 	stats?: Stat[];
 	projectsHeading?: string;
 	projectsIntro?: string;
+	workHeading?: string;
+	workIntro?: string;
+	work?: GalleryItem[];
 	featuredProjects?: ProjectCard[];
 	servicesHeading?: string;
 	servicesIntro?: string;
@@ -375,7 +388,7 @@ export type HomePage = {
 	seo?: Seo;
 };
 
-export type ProjectOption = { title: string; slug: string; status: ProjectStatus };
+export type ProjectOption = { title: string; slug: string; status?: ProjectStatus | null };
 export type ServiceOption = { title: string; slug: string };
 
 export type LayoutData = {

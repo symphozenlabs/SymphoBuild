@@ -1,4 +1,4 @@
-import { body, img, p, ref } from './helpers.ts';
+import { body, p } from './helpers.ts';
 import type { SeedDoc } from './helpers.ts';
 
 export const team: SeedDoc[] = [
@@ -9,7 +9,6 @@ export const team: SeedDoc[] = [
 		role: 'Founder & Managing Director',
 		leadership: true,
 		order: 1,
-		photo: img('portrait_1', 'Placeholder portrait for the founder'),
 		bio: 'Demo profile. A civil engineer who started Spacecraft Associates with a single residential site and a belief that construction should be as well documented as it is well built.'
 	},
 	{
@@ -19,7 +18,6 @@ export const team: SeedDoc[] = [
 		role: 'Principal Architect',
 		leadership: true,
 		order: 2,
-		photo: img('portrait_2', 'Placeholder portrait for the principal architect'),
 		bio: 'Demo profile. Leads the design studio, with a focus on daylight, cross-ventilation and buildings that age gracefully.'
 	},
 	{
@@ -29,7 +27,6 @@ export const team: SeedDoc[] = [
 		role: 'Head of Construction',
 		leadership: true,
 		order: 3,
-		photo: img('portrait_3', 'Placeholder portrait for the head of construction'),
 		bio: 'Demo profile. Oversees every active site, the schedule and the engineers who keep it honest.'
 	},
 	{
@@ -39,7 +36,6 @@ export const team: SeedDoc[] = [
 		role: 'Head of Quality & Safety',
 		leadership: true,
 		order: 4,
-		photo: img('portrait_4', 'Placeholder portrait for the head of quality and safety'),
 		bio: 'Demo profile. Runs stage inspections, testing and site safety audits.'
 	},
 	{
@@ -49,7 +45,6 @@ export const team: SeedDoc[] = [
 		role: 'Client Relations Lead',
 		leadership: false,
 		order: 5,
-		photo: img('portrait_5', 'Placeholder portrait for the client relations lead'),
 		bio: 'Demo profile. Your first call — and the person who makes sure you never have to chase an update.'
 	}
 ];
@@ -62,7 +57,6 @@ export const testimonials: SeedDoc[] = [
 			'We were shown the soil report, the cube test results and the steel invoices without asking. That is when we stopped worrying.',
 		name: 'Demo client — R. & S. Iyer',
 		context: 'Villa owners',
-		project: ref('project.sage-residences'),
 		featured: true
 	},
 	{
@@ -72,7 +66,6 @@ export const testimonials: SeedDoc[] = [
 			'The weekly updates were so detailed that we could follow our home being built from another country.',
 		name: 'Demo client — Anand K.',
 		context: 'NRI apartment buyer',
-		project: ref('project.lakeline'),
 		featured: true
 	},
 	{
@@ -82,7 +75,6 @@ export const testimonials: SeedDoc[] = [
 			'They told us plainly which approvals would take time and why. The dates they gave us were the dates we got.',
 		name: 'Demo client — P. Lakshmi',
 		context: 'Built on own land',
-		project: ref('project.terracotta-house'),
 		featured: true
 	},
 	{

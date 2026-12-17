@@ -304,17 +304,32 @@ export const galleryItem = defineType({
 			options: {
 				list: [
 					{ title: 'Exteriors', value: 'exteriors' },
-					{ title: 'Interiors', value: 'interiors' },
-					{ title: 'Construction', value: 'construction' },
-					{ title: 'Amenities', value: 'amenities' },
-					{ title: 'Plots & layouts', value: 'plots' },
-					{ title: 'Events', value: 'events' }
+					{ title: 'Living & dining', value: 'living' },
+					{ title: 'Kitchens', value: 'kitchens' },
+					{ title: 'Bedrooms & wardrobes', value: 'bedrooms' },
+					{ title: 'Ceilings & lighting', value: 'ceilings' },
+					{ title: 'Doors & joinery', value: 'joinery' },
+					{ title: 'Offices', value: 'offices' },
+					{ title: 'On site', value: 'onsite' }
 				]
 			},
 			validation: (rule) => rule.required()
 		}),
 		defineField({ name: 'project', type: 'reference', to: [{ type: 'project' }] }),
-		defineField({ name: 'order', type: 'number' })
+		defineField({
+			name: 'featured',
+			title: 'Show on the home page',
+			type: 'boolean',
+			description: 'Adds the photo to the built-work wall on the home page (up to 12).',
+			initialValue: false
+		}),
+		defineField({
+			name: 'wallOrder',
+			title: 'Order on the home page',
+			type: 'number',
+			hidden: ({ document }) => !document?.featured
+		}),
+		defineField({ name: 'order', title: 'Order in the gallery', type: 'number' })
 	],
 	orderings: [{ title: 'Sort order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
 	preview: { select: { title: 'title', subtitle: 'category', media: 'image' } }

@@ -1,46 +1,36 @@
 /**
- * Sample Instagram posts, built from the bundled demo photography, so the footer site journal
+ * Sample Instagram posts, built from the client's project photos, so the footer site journal
  * can be previewed in demo mode and local development before the account is connected. Never
  * used once INSTAGRAM_ACCESS_TOKEN is set, nor in a production build without one.
  */
+import { PHOTOS } from './seed/photos';
+import type { PhotoName } from './seed/photos';
 import type { InstagramFeed, InstagramPost } from '$lib/types';
 
-const SAMPLES: [image: string, kind: InstagramPost['kind'], caption: string][] = [
-	[
-		'hero_tower',
-		'image',
-		'Blue hour at the tower — every light on for the first time. #SiteJournal'
-	],
-	[
-		'palm_grid',
-		'album',
-		'Palm Grid Enclave, plot by plot: the avenue is in, the first homes rise.'
-	],
-	[
-		'interior_kitchen',
-		'image',
-		'Quartz, oak and a window over the garden. Kitchen sign-off today.'
-	],
-	['meridian_works', 'video', 'Meridian Works from the crane: 40 seconds of a slab pour.'],
-	['lakeline_pool', 'image', 'Lakeline: the pool deck is tiled and the water is in.'],
-	['landscape_garden', 'image', 'Native planting only — 32 species, all from local nurseries.'],
-	['interior_living', 'album', 'Show home living room, staged for the weekend walkthroughs.'],
-	['meridian_lobby', 'image', 'Terrazzo poured in place and polished in three passes.'],
-	['northfield', 'image', 'Northfield, before and after: from survey pegs to a finished street.'],
-	['amenity_clubhouse', 'video', 'Clubhouse handover walk with the residents association.'],
-	['ivory_row', 'image', 'Ivory Row facade mock-up approved — lime plaster, hand-trowelled.'],
-	['lakeline', 'image', 'Morning light across Lakeline, two weeks before handover.'],
-	['office', 'image', 'Design review on a Monday. Every drawing is checked twice.'],
-	['palm_grid_avenue', 'image', 'The avenue at Palm Grid, planted two seasons ago.']
+const SAMPLES: [image: PhotoName, kind: InstagramPost['kind']][] = [
+	['curved_guitar', 'image'],
+	['house_slate_front', 'image'],
+	['kitchen_rose', 'album'],
+	['marble_stair', 'image'],
+	['curved_pillar', 'video'],
+	['office_floor', 'image'],
+	['door_teak', 'image'],
+	['curved_living_ceiling', 'image'],
+	['wardrobe_sage', 'album'],
+	['site_rings', 'image'],
+	['curved_kitchen_hall', 'video'],
+	['pooja_lotus', 'image'],
+	['kitchen_yellow', 'image'],
+	['niche_wall', 'image']
 ];
 
 const POSTS: InstagramPost[] = Array.from({ length: 21 }, (_, i) => {
-	const [image, kind, caption] = SAMPLES[i % SAMPLES.length];
+	const [image, kind] = SAMPLES[i % SAMPLES.length];
 	return {
 		id: `demo-${i + 1}`,
 		kind,
-		image: `/demo/${image}-800.jpg`,
-		caption,
+		image: `/work/${image}-800.jpg`,
+		caption: PHOTOS[image].caption,
 		permalink: 'https://www.instagram.com/spacecraft_associates/',
 		timestamp: new Date(Date.UTC(2026, 10, 20) - i * 3.5 * 86_400_000).toISOString()
 	};

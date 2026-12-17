@@ -1,4 +1,4 @@
-import type { ProjectStatus, PropertyType, SiteSettings } from '$lib/types';
+import type { MediaKind, ProjectStatus, PropertyType, SiteSettings } from '$lib/types';
 
 export const STATUS_LABELS: Record<ProjectStatus, string> = {
 	upcoming: 'Upcoming',
@@ -9,19 +9,27 @@ export const STATUS_LABELS: Record<ProjectStatus, string> = {
 
 export const TYPE_LABELS: Record<PropertyType, string> = {
 	apartment: 'Apartments',
-	villa: 'Villas',
+	villa: 'Villas & homes',
 	gatedCommunity: 'Gated community',
 	commercial: 'Commercial',
 	plotted: 'Plotted development'
 };
 
+/** What a project's pictures are: renders from the design stage, or photographs of built work. */
+export const MEDIA_LABELS: Record<MediaKind, string> = {
+	design: 'Design views',
+	built: 'Site photographs'
+};
+
 export const GALLERY_CATEGORIES: Record<string, string> = {
 	exteriors: 'Exteriors',
-	interiors: 'Interiors',
-	construction: 'Construction',
-	amenities: 'Amenities',
-	plots: 'Plots & layouts',
-	events: 'Events'
+	living: 'Living & dining',
+	kitchens: 'Kitchens',
+	bedrooms: 'Bedrooms & wardrobes',
+	ceilings: 'Ceilings & lighting',
+	joinery: 'Doors & joinery',
+	offices: 'Offices',
+	onsite: 'On site'
 };
 
 export const BUDGET_RANGES = [

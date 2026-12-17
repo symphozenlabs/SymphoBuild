@@ -13,12 +13,6 @@
 	const instagramUrl = $derived(settings.social?.find((s) => s.platform === 'instagram')?.url);
 	const year = new Date().getFullYear();
 	const a = $derived(settings.address);
-	// Scale the outline wordmark to the name's length so long names never clip.
-	// 12 characters reproduces the original 12.5vw / 15rem sizing.
-	const wordmarkSize = $derived.by(() => {
-		const n = Math.max(settings.siteName?.length ?? 12, 8);
-		return `clamp(2rem, ${(150 / n).toFixed(2)}vw, ${(180 / n).toFixed(2)}rem)`;
-	});
 </script>
 
 <footer
@@ -104,17 +98,8 @@
 			</nav>
 		</div>
 
-		<!-- Oversized wordmark, drawn in outline -->
-		<p
-			class="pointer-events-none overflow-hidden py-10 text-center font-display leading-[0.9] tracking-[-0.05em] whitespace-nowrap text-transparent select-none [-webkit-text-stroke:1px_rgb(244_239_230/0.18)]"
-			style:font-size={wordmarkSize}
-			aria-hidden="true"
-		>
-			{settings.siteName}
-		</p>
-
 		<div
-			class="flex flex-col gap-6 border-t border-limestone-100/12 pt-8 text-sm text-limestone-400 lg:flex-row lg:items-start lg:justify-between"
+			class="flex flex-col gap-6 pt-8 text-sm text-limestone-400 lg:flex-row lg:items-start lg:justify-between"
 		>
 			<div class="flex flex-col gap-2">
 				<p>

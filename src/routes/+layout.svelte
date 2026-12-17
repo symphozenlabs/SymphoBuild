@@ -8,7 +8,7 @@
 
 	import X from '@lucide/svelte/icons/x';
 	import { onMount } from 'svelte';
-	import { onNavigate } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, onNavigate } from '$app/navigation';
 	import { navigating } from '$app/state';
 	import { prefersReducedMotion } from '$lib/motion/actions';
 	import { imageUrl } from '$lib/sanity/image';
@@ -28,6 +28,14 @@
 		} catch {
 			/* storage unavailable */
 		}
+	});
+
+	// Glide to anchors within a page, but jump to the top when a new page opens.
+	beforeNavigate(() => {
+		delete document.documentElement.dataset.smoothScroll;
+	});
+	afterNavigate(() => {
+		requestAnimationFrame(() => (document.documentElement.dataset.smoothScroll = ''));
 	});
 
 	// Cinematic page transitions via the View Transitions API (skipped for filter/query changes).

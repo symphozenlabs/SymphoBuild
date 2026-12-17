@@ -1,20 +1,6 @@
-import {
-	body,
-	callout,
-	h2,
-	h3,
-	img,
-	inlineImage,
-	ol,
-	p,
-	quote,
-	ref,
-	refs,
-	seo,
-	slug,
-	ul
-} from './helpers.ts';
-import type { DemoImageName, SeedDoc } from './helpers.ts';
+import { body, callout, h2, h3, img, ol, p, quote, ref, refs, seo, slug, ul } from './helpers.ts';
+import { PHOTOS } from './photos.ts';
+import type { PhotoName, SeedDoc } from './helpers.ts';
 
 /* ── Blog categories ──────────────────────────────────────────────────────── */
 export const blogCategories: SeedDoc[] = [
@@ -52,8 +38,7 @@ type PostInput = {
 	id: string;
 	title: string;
 	excerpt: string;
-	cover: DemoImageName;
-	coverAlt: string;
+	cover: PhotoName;
 	categories: string[];
 	author: string;
 	publishedAt: string;
@@ -67,7 +52,7 @@ const post = (i: PostInput): SeedDoc => ({
 	title: i.title,
 	slug: slug(i.id),
 	excerpt: i.excerpt,
-	coverImage: img(i.cover, i.coverAlt),
+	coverImage: img(i.cover),
 	categories: refs(i.categories),
 	author: ref(i.author),
 	publishedAt: i.publishedAt,
@@ -82,8 +67,7 @@ export const blogPosts: SeedDoc[] = [
 		title: 'How to read a concrete cube test report',
 		excerpt:
 			'The single page that tells you whether the concrete in your home is as strong as it should be — and the three numbers worth checking.',
-		cover: 'site_structure',
-		coverAlt: 'Placeholder illustration of a concrete frame under construction',
+		cover: 'site_rings',
 		categories: ['category.construction'],
 		author: 'team.4',
 		publishedAt: '2026-09-02T09:00:00.000Z',
@@ -124,8 +108,7 @@ export const blogPosts: SeedDoc[] = [
 		title: 'Designing apartments that breathe',
 		excerpt:
 			'Why we fight for cross-ventilation in every bedroom, and what it means for comfort and power bills in a warm climate.',
-		cover: 'interior_living',
-		coverAlt: 'Placeholder illustration of a naturally lit living room',
+		cover: 'marble_dining',
 		categories: ['category.design'],
 		author: 'team.2',
 		publishedAt: '2026-08-12T09:00:00.000Z',
@@ -136,11 +119,6 @@ export const blogPosts: SeedDoc[] = [
 			h2('Openings on two faces'),
 			p(
 				'Cross-ventilation needs an inlet and an outlet. We plan bedrooms at the corners of the floor plate, or give them a second opening onto a balcony or shaft.'
-			),
-			inlineImage(
-				'plan_3bhk',
-				'Placeholder floor plan showing windows on two sides of each bedroom',
-				'Each bedroom gets openings on two faces.'
 			),
 			h2('Shade before glass'),
 			p(
@@ -159,8 +137,7 @@ export const blogPosts: SeedDoc[] = [
 		title: 'A calm checklist for your first home purchase',
 		excerpt:
 			'Twelve questions to ask before you pay a booking amount — written for first-time buyers.',
-		cover: 'tamarind_court',
-		coverAlt: 'Placeholder illustration of an apartment building',
+		cover: 'house_slate_front',
 		categories: ['category.homebuying'],
 		author: 'team.5',
 		publishedAt: '2026-07-20T09:00:00.000Z',
@@ -193,8 +170,7 @@ export const blogPosts: SeedDoc[] = [
 		title: 'Waterproofing that lasts: what happens before the tiles go down',
 		excerpt:
 			'Most leaks start in places nobody sees. Here is how we treat bathrooms, balconies and terraces — and how we test them.',
-		cover: 'interior_kitchen',
-		coverAlt: 'Placeholder illustration of a kitchen interior',
+		cover: 'curved_mirror',
 		categories: ['category.construction'],
 		author: 'team.3',
 		publishedAt: '2026-06-08T09:00:00.000Z',
@@ -217,32 +193,11 @@ export const blogPosts: SeedDoc[] = [
 		)
 	}),
 	post({
-		id: 'tamarind-court-slab-nine',
-		title: 'Tamarind Court reaches slab nine',
-		excerpt:
-			'A milestone update from site, including how we protected the heritage tamarind trees through the structural phase.',
-		cover: 'tamarind_site',
-		coverAlt: 'Placeholder illustration of a tower under construction',
-		categories: ['category.news'],
-		author: 'team.3',
-		publishedAt: '2026-08-30T09:00:00.000Z',
-		body: body(
-			p(
-				'Tower A of Tamarind Court has reached its ninth slab on schedule. Tree protection fencing has kept the grove untouched throughout the structural works.'
-			),
-			h2('What is next'),
-			p(
-				'Masonry will continue upwards while the structure tops out, and waterproofing trials begin in the show apartment.'
-			)
-		)
-	}),
-	post({
 		id: 'plot-or-apartment',
 		title: 'Plot or apartment? Questions to settle before you choose',
 		excerpt:
 			'Freedom and land value on one side, convenience and amenities on the other. A framework for deciding.',
-		cover: 'palm_grid',
-		coverAlt: 'Placeholder illustration of a plotted development',
+		cover: 'ramanan_driveway',
 		categories: ['category.homebuying'],
 		author: 'team.1',
 		publishedAt: '2026-05-16T09:00:00.000Z',
@@ -464,118 +419,80 @@ export const buyerGuides: SeedDoc[] = [
 ];
 
 /* ── Gallery ──────────────────────────────────────────────────────────────── */
-const gi = (
-	name: DemoImageName,
-	title: string,
-	category: string,
-	alt: string,
-	project?: string
-): SeedDoc => ({
-	_id: `gallery.${name}.${category}`,
-	_type: 'galleryItem',
-	title,
-	category,
-	image: img(name, alt),
-	...(project ? { project: ref(project) } : {}),
-	order: 0
-});
+/** `featured` photos make up the "built" wall on the home page. */
+const photos = (category: string, names: PhotoName[], project?: string) =>
+	names.map((name) => ({
+		_id: `gallery.${name}`,
+		_type: 'galleryItem',
+		title: PHOTOS[name].caption,
+		category,
+		image: img(name),
+		...(project ? { project: ref(`project.${project}`) } : {})
+	}));
+
+/** Home-page wall, in order. */
+const WALL: PhotoName[] = [
+	'curved_guitar',
+	'marble_tv_wall',
+	'kitchen_rose',
+	'curved_pillar',
+	'house_slate_front',
+	'marble_stair',
+	'wardrobe_sage',
+	'door_teak',
+	'office_meeting',
+	'curved_living_ceiling'
+];
+
+const CURVED = 'curved-stair-home';
+const DOUBLE = 'double-height-home';
 
 export const galleryItems: SeedDoc[] = [
-	gi(
-		'tamarind_court',
-		'Tamarind Court — courtyard towers',
-		'exteriors',
-		'Placeholder illustration of two towers around a courtyard',
-		'project.tamarind-court'
+	...photos('kitchens', ['kitchen_rose']),
+	...photos('ceilings', ['curved_guitar'], CURVED),
+	...photos('living', ['marble_tv_wall'], DOUBLE),
+	...photos('exteriors', ['house_slate_front']),
+	...photos('exteriors', ['ramya_exterior_day', 'ramya_exterior_dusk'], 'dr-ramya-residence'),
+	...photos('joinery', ['door_teak']),
+	...photos('kitchens', ['curved_kitchen_hall', 'curved_kitchen'], CURVED),
+	...photos('living', ['ramya_living_tall'], 'dr-ramya-residence'),
+	...photos('offices', ['office_floor', 'office_meeting', 'office_cabin'], 'office-interior'),
+	...photos('joinery', ['curved_pillar'], CURVED),
+	...photos('exteriors', ['ramanan_exterior', 'ramanan_driveway'], 'ramanan-residence'),
+	...photos('kitchens', ['marble_kitchen', 'marble_kitchen_wide'], DOUBLE),
+	...photos('living', ['marble_stair', 'marble_living', 'marble_dining'], DOUBLE),
+	...photos('bedrooms', ['wardrobe_sage']),
+	...photos('ceilings', ['curved_living_ceiling', 'curved_fan_ceiling'], CURVED),
+	...photos('exteriors', ['vijay_exterior_day', 'vijay_exterior_dusk'], 'vijay-residence'),
+	...photos('kitchens', [
+		'kitchen_yellow',
+		'kitchen_navy',
+		'kitchen_rose_oven',
+		'kitchen_rose_tall'
+	]),
+	...photos('joinery', ['pooja_lotus', 'pooja_glass', 'niche_wall', 'niche_burgundy', 'panel_lit']),
+	...photos('living', ['vijay_living', 'vijay_dining'], 'vijay-residence'),
+	...photos('bedrooms', ['marble_bedroom', 'marble_wardrobe'], DOUBLE),
+	...photos('joinery', ['marble_door'], DOUBLE),
+	...photos('ceilings', ['marble_ceiling', 'marble_void', 'marble_lights'], DOUBLE),
+	...photos('ceilings', ['ceiling_orange']),
+	...photos('living', ['wall_orange']),
+	...photos('bedrooms', ['vijay_master', 'vijay_suite', 'vijay_kids'], 'vijay-residence'),
+	...photos('joinery', ['curved_door', 'curved_room', 'curved_mirror'], CURVED),
+	...photos(
+		'offices',
+		['office_lounge', 'office_passage', 'office_team_room', 'office_desk'],
+		'office-interior'
 	),
-	gi(
-		'sage_villa_dusk',
-		'The Sage Residences at dusk',
-		'exteriors',
-		'Placeholder illustration of a villa at dusk',
-		'project.sage-residences'
-	),
-	gi(
-		'interior_living',
-		'Show-home living room',
-		'interiors',
-		'Placeholder illustration of a living room'
-	),
-	gi(
-		'site_structure',
-		'Structure in progress',
-		'construction',
-		'Placeholder illustration of a building frame at dusk'
-	),
-	gi(
-		'lakeline_pool',
-		'Lakeline pool deck',
-		'amenities',
-		'Placeholder illustration of a pool deck',
-		'project.lakeline'
-	),
-	gi(
-		'meridian_works',
-		'Meridian Works — facade study',
-		'exteriors',
-		'Placeholder illustration of an office facade',
-		'project.meridian-works'
-	),
-	gi(
-		'sage_interior',
-		'Double-height villa living',
-		'interiors',
-		'Placeholder illustration of a double-height living room',
-		'project.sage-residences'
-	),
-	gi(
-		'palm_grid_avenue',
-		'Palm Grid avenue',
-		'plots',
-		'Placeholder illustration of a tree-lined avenue',
-		'project.palm-grid-enclave'
-	),
-	gi(
-		'site_foundation',
-		'Raft foundation pour',
-		'construction',
-		'Placeholder illustration of foundation works'
-	),
-	gi('amenity_clubhouse', 'Clubhouse', 'amenities', 'Placeholder illustration of a clubhouse'),
-	gi(
-		'terracotta_house',
-		'Terracotta House by night',
-		'exteriors',
-		'Placeholder illustration of a brick house at night',
-		'project.terracotta-house'
-	),
-	gi('interior_kitchen', 'Kitchen & utility', 'interiors', 'Placeholder illustration of a kitchen'),
-	gi(
-		'northfield',
-		'Northfield plots at dusk',
-		'plots',
-		'Placeholder illustration of a plotted layout at dusk',
-		'project.northfield'
-	),
-	gi(
-		'meridian_lobby',
-		'Office arrival lobby',
-		'interiors',
-		'Placeholder illustration of an office lobby',
-		'project.meridian-works'
-	),
-	gi(
-		'tamarind_site',
-		'Tower A, slab nine',
-		'construction',
-		'Placeholder illustration of a tower under construction',
-		'project.tamarind-court'
-	),
-	gi(
-		'landscape_garden',
-		'Central green',
-		'amenities',
-		'Placeholder illustration of a landscaped garden',
-		'project.sage-residences'
-	)
-].map((d, i) => ({ ...d, order: i + 1 }));
+	...photos('onsite', ['curved_site_stair', 'curved_site_wardrobe', 'curved_site_ceiling'], CURVED),
+	...photos('onsite', [
+		'site_rings',
+		'site_rings_finish',
+		'site_leaf_wall',
+		'site_orange',
+		'wardrobe_blue_room'
+	])
+].map((d, i) => {
+	const wall = WALL.indexOf(d._id.slice('gallery.'.length) as PhotoName);
+	return { ...d, order: i + 1, ...(wall >= 0 ? { featured: true, wallOrder: wall + 1 } : {}) };
+});

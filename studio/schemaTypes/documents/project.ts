@@ -59,8 +59,23 @@ export const project = defineType({
 			name: 'status',
 			type: 'string',
 			group: 'overview',
-			options: { list: STATUS, layout: 'radio', direction: 'horizontal' },
-			validation: (rule) => rule.required()
+			description: 'Leave empty if the stage is not public; no badge is shown.',
+			options: { list: STATUS, layout: 'radio', direction: 'horizontal' }
+		}),
+		defineField({
+			name: 'mediaKind',
+			title: 'Pictures are',
+			type: 'string',
+			group: 'overview',
+			description: 'Shown as a label on the pictures, so renders are never mistaken for photos.',
+			options: {
+				list: [
+					{ title: 'Design views (renders)', value: 'design' },
+					{ title: 'Photographs of the built project', value: 'built' }
+				],
+				layout: 'radio',
+				direction: 'horizontal'
+			}
 		}),
 		defineField({
 			name: 'propertyType',
@@ -99,6 +114,13 @@ export const project = defineType({
 			type: 'imageWithAlt',
 			group: 'media',
 			validation: (rule) => rule.required()
+		}),
+		defineField({
+			name: 'coverDusk',
+			title: 'Cover image after dark (optional)',
+			type: 'imageWithAlt',
+			group: 'media',
+			description: 'The same view at dusk. Adds a Day / Dusk switch to the cover.'
 		}),
 		defineField({
 			name: 'gallery',
@@ -351,12 +373,11 @@ export const project = defineType({
 			type: 'object',
 			group: 'location',
 			fields: [
-				defineField({ name: 'locality', type: 'string', validation: (rule) => rule.required() }),
+				defineField({ name: 'locality', type: 'string' }),
 				defineField({
 					name: 'city',
 					type: 'string',
-					description: 'Used by the location filter — keep spelling consistent.',
-					validation: (rule) => rule.required()
+					description: 'Used by the location filter — keep spelling consistent.'
 				}),
 				defineField({ name: 'address', type: 'text', rows: 2 }),
 				defineField({ name: 'lat', title: 'Latitude', type: 'number' }),

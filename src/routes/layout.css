@@ -151,7 +151,9 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		html {
+		/* Only for jumps within a page. The layout removes the attribute while navigating, so a new
+		   page opens at its top instead of gliding there (and a reload returns straight away). */
+		html[data-smooth-scroll] {
 			scroll-behavior: smooth;
 		}
 	}

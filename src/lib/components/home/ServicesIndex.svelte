@@ -35,15 +35,16 @@
 			y += (ty - y) * (reduced ? 1 : 0.14);
 			if (preview)
 				preview.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${reduced ? 0 : Math.max(-8, Math.min(8, vx * 0.05))}deg)`;
-			raf = requestAnimationFrame(loop);
+			// Rest once the preview has caught up; the next pointer move wakes it again.
+			raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.1 ? requestAnimationFrame(loop) : 0;
 		};
 		const onMove = (e: PointerEvent) => {
 			const r = list!.getBoundingClientRect();
 			tx = e.clientX - r.left;
 			ty = e.clientY - r.top;
+			raf ||= requestAnimationFrame(loop);
 		};
 		list.addEventListener('pointermove', onMove);
-		raf = requestAnimationFrame(loop);
 		return () => {
 			cancelAnimationFrame(raf);
 			list?.removeEventListener('pointermove', onMove);

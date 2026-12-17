@@ -7,9 +7,10 @@
 const IMG = `{..., "lqip": asset->metadata.lqip}`;
 
 const PROJECT_CARD = `
-	_id, title, "slug": slug.current, status, propertyType, tagline, featured,
+	_id, title, "slug": slug.current, status, mediaKind, propertyType, tagline, featured,
 	location{locality, city},
 	coverImage${IMG},
+	coverDusk${IMG},
 	bedrooms, areaRange, priceDisplay, priceFrom, priceTo,
 	keyFacts[0...3]
 `;
@@ -28,6 +29,8 @@ const POST_CARD = `
 	"readMinutes": round(length(pt::text(body)) / 1100) + 1
 `;
 
+const GALLERY_ITEM = `_id, title, category, image${IMG}, "project": project->{title, "slug": slug.current}`;
+
 const GUIDE_CARD = `_id, title, "slug": slug.current, topic, icon, excerpt, checklist`;
 
 export const LAYOUT_QUERY = `{
@@ -43,7 +46,9 @@ export const HOME_QUERY = `*[_id == "homePage"][0]{
 	about{..., focusAreas[]{..., image${IMG}}},
 	statsHeading, stats,
 	projectsHeading, projectsIntro,
-	"featuredProjects": featuredProjects[]->{${PROJECT_CARD}},
+	"featuredProjects": featuredProjects[]->{${PROJECT_CARD}, "preview": gallery[0...4]${IMG}},
+	workHeading, workIntro,
+	"work": *[_type == "galleryItem" && featured == true && defined(image.asset)] | order(coalesce(wallOrder, order) asc)[0...12]{${GALLERY_ITEM}},
 	servicesHeading, servicesIntro,
 	"services": *[_type == "service" && defined(slug.current)] | order(order asc){${SERVICE_CARD}},
 	pillarsHeading, pillarsIntro, pillars,
@@ -131,7 +136,7 @@ export const GUIDE_QUERY = `*[_type == "buyerGuide" && slug.current == $slug][0]
 }`;
 
 export const GALLERY_QUERY = `*[_type == "galleryItem" && defined(image.asset)] | order(order asc, _createdAt desc){
-	_id, title, category, image${IMG}, "project": project->{title, "slug": slug.current}
+	${GALLERY_ITEM}
 }`;
 
 export const REDIRECTS_QUERY = `*[_type == "redirect" && defined(source) && defined(destination)]{source, destination, permanent}`;

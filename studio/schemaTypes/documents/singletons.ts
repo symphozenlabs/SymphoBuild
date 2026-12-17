@@ -456,6 +456,20 @@ export const homePage = defineType({
 			of: [defineArrayMember({ type: 'reference', to: [{ type: 'project' }] })],
 			validation: (rule) => rule.unique().max(6)
 		}),
+		defineField({
+			name: 'workHeading',
+			title: 'Built-work wall heading',
+			type: 'string',
+			group: 'sections',
+			description: 'The photos are gallery images with “Show on the home page” switched on.'
+		}),
+		defineField({
+			name: 'workIntro',
+			title: 'Built-work wall intro',
+			type: 'text',
+			rows: 2,
+			group: 'sections'
+		}),
 		defineField({ name: 'servicesHeading', type: 'string', group: 'sections' }),
 		defineField({ name: 'servicesIntro', type: 'text', rows: 2, group: 'sections' }),
 		defineField({

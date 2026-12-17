@@ -2,7 +2,13 @@
 	import type { ProjectStatus } from '$lib/types';
 	import { STATUS_LABELS, cx } from '$lib/utils';
 
-	let { status, class: className = '' }: { status: ProjectStatus; class?: string } = $props();
+	let {
+		status,
+		class: className = ''
+	}: {
+		status: ProjectStatus;
+		class?: string;
+	} = $props();
 
 	const tones: Record<ProjectStatus, string> = {
 		upcoming: 'bg-limestone-50/95 text-ink-900 [--dot:var(--color-copper-500)]',

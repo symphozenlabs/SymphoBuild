@@ -1,7 +1,12 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Cookies } from '@sveltejs/kit';
 import { isDemoMode } from './env';
 import { LeadSchemas, processLead, rateLimited } from './leads';
+
+// None of the bundled projects has a brochure, so stand one in.
+vi.mock('./brochure', () => ({
+	resolveBrochure: async () => 'https://cdn.sanity.io/files/x/y/brochure.pdf'
+}));
 
 const cookies = { get: () => undefined, set: () => {} } as unknown as Cookies;
 const form = (data: Record<string, string>) => {
@@ -35,7 +40,7 @@ describe('lead schemas', () => {
 		const r = LeadSchemas.brochure.safeParse({
 			...valid,
 			consent: undefined,
-			project: 'tamarind-court'
+			project: 'ramanan-residence'
 		});
 		expect(r.success).toBe(false);
 	});
@@ -47,7 +52,7 @@ describe('lead schemas', () => {
 		expect(
 			LeadSchemas.project.safeParse({
 				...valid,
-				project: 'tamarind-court',
+				project: 'ramanan-residence',
 				preferredDate: '2001-01-01'
 			}).success
 		).toBe(false);
@@ -98,14 +103,14 @@ describe('processLead (demo mode)', () => {
 	});
 
 	it('reveals the brochure link only after a valid brochure request', async () => {
-		const r = await processLead('brochure', form({ ...valid, project: 'tamarind-court' }), {
+		const r = await processLead('brochure', form({ ...valid, project: 'ramanan-residence' }), {
 			cookies,
 			ip: '1.1.1.4'
 		});
 		expect(r).toMatchObject({
 			ok: true,
-			brochureUrl: '/demo/brochure_sample.pdf',
-			projectTitle: 'Tamarind Court'
+			brochureUrl: 'https://cdn.sanity.io/files/x/y/brochure.pdf',
+			projectTitle: 'Ramanan Residence'
 		});
 	});
 });

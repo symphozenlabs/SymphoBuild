@@ -58,12 +58,18 @@ export function filterOptions(projects: ProjectCard[]) {
 	].sort();
 	const hasPrices = projects.some((p) => p.priceFrom);
 	return {
-		statuses: (Object.keys(STATUS_LABELS) as ProjectStatus[]).map((value) => ({
+		statuses: (Object.keys(STATUS_LABELS) as ProjectStatus[])
+			.map((value) => ({
+				value,
+				label: STATUS_LABELS[value],
+				count: projects.filter((p) => p.status === value).length
+			}))
+			.filter((s) => s.count > 0),
+		types: types.map((value) => ({
 			value,
-			label: STATUS_LABELS[value],
-			count: projects.filter((p) => p.status === value).length
+			label: TYPE_LABELS[value],
+			count: projects.filter((p) => p.propertyType === value).length
 		})),
-		types: types.map((value) => ({ value, label: TYPE_LABELS[value] })),
 		cities: cities.sort().map((c) => ({ value: c, label: c })),
 		bhks: bhks.map((b) => ({ value: String(b), label: b >= 4 ? '4+ BHK' : `${b} BHK` })),
 		budgets: hasPrices ? BUDGET_RANGES.map((b) => ({ value: b.value, label: b.label })) : []

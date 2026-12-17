@@ -24,6 +24,16 @@ export function parseAssetRef(ref: string | undefined) {
 
 const isDemoAsset = (id: string) => id.startsWith('demo');
 
+/** Width ÷ height of an image as it is shown (after any crop set in Studio). */
+export function imageRatio(image: SanityImage | null | undefined, fallback = 1.5) {
+	const parsed = parseAssetRef(image?.asset?._ref);
+	if (!parsed) return fallback;
+	const c = image?.crop;
+	const w = parsed.width * (1 - (c?.left ?? 0) - (c?.right ?? 0));
+	const h = parsed.height * (1 - (c?.top ?? 0) - (c?.bottom ?? 0));
+	return w > 0 && h > 0 ? w / h : fallback;
+}
+
 export type ImageProps = {
 	src: string;
 	srcset?: string;
@@ -44,13 +54,13 @@ export function imageProps(
 	if (!image || !parsed) return null;
 	const alt = image.alt ?? '';
 	const intrinsicW = parsed.width;
-	const intrinsicH = opts.aspect ? Math.round(parsed.width / opts.aspect) : parsed.height;
+	const intrinsicH = Math.round(parsed.width / (opts.aspect ?? imageRatio(image)));
 
 	if (isDemoAsset(parsed.id)) {
 		const name = parsed.id.slice(4);
 		return {
-			src: `/demo/${name}.jpg`,
-			srcset: `/demo/${name}-800.jpg 800w, /demo/${name}.jpg ${parsed.width}w`,
+			src: `/work/${name}.jpg`,
+			srcset: `/work/${name}-800.jpg ${Math.min(800, parsed.width)}w, /work/${name}.jpg ${parsed.width}w`,
 			width: intrinsicW,
 			height: intrinsicH,
 			alt
@@ -84,7 +94,7 @@ export function imageProps(
 export function imageUrl(image: SanityImage | null | undefined, width = 1200, height?: number) {
 	const parsed = parseAssetRef(image?.asset?._ref);
 	if (!image || !parsed) return undefined;
-	if (isDemoAsset(parsed.id)) return `/demo/${parsed.id.slice(4)}.jpg`;
+	if (isDemoAsset(parsed.id)) return `/work/${parsed.id.slice(4)}.jpg`;
 	const b = getBuilder();
 	if (!b) return undefined;
 	let chain = b.image(image).width(width).auto('format').fit('crop');
@@ -103,7 +113,6 @@ export function fileUrl(ref: string | undefined | null, cdnUrl?: string | null) 
 	if (cdnUrl) return cdnUrl;
 	const m = ref?.match(/^file-([A-Za-z0-9_]+)-(\w+)$/);
 	if (!m) return null;
-	if (m[1].startsWith('demo')) return `/demo/${m[1].slice(4)}.${m[2]}`;
 	const projectId = env.PUBLIC_SANITY_PROJECT_ID;
 	const dataset = env.PUBLIC_SANITY_DATASET || 'production';
 	return projectId ? `https://cdn.sanity.io/files/${projectId}/${dataset}/${m[1]}.${m[2]}` : null;

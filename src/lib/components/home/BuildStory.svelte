@@ -8,8 +8,9 @@
 	  1. SSR / no-JS          → hero + steps in normal flow over the film's first frame
 	  2. Reduced motion /
 	     data saver           → a still from the film per step, cross-faded (no scrubbing)
-	  3. Default              → the film downloads after first paint in stage-sized segments and is
-	                            scrubbed by scroll; a segment still on its way shows its stage still
+	  3. Default              → a light preview of the film loads first and follows the scroll from
+	                            the first wheel turn, HD sharpens it as it settles ($lib/film-player);
+	                            a part still on its way shows its stage still
 	Landscape screens show the film full-bleed; portrait phones show it letterboxed at the top
 	of the screen, above the docked step card.
 -->
@@ -21,16 +22,14 @@
 	import {
 		FILM,
 		SEGMENTS,
-		type FilmVariant,
-		filmTime,
-		loadOrder,
-		pickFilmVariant,
-		segmentAt,
-		segmentSrc,
-		segmentTime,
+		type Anchor,
+		filmTimeAt,
+		previewSrc,
+		scrollAnchors,
 		stepWindows,
 		stillAt
 	} from '$lib/hero-film';
+	import { createFilmPlayer } from '$lib/film-player';
 	import { prefersReducedMotion, reveal } from '$lib/motion/actions';
 	import CtaButton from '$lib/components/ui/CtaButton.svelte';
 	import SplitText from '$lib/components/ui/SplitText.svelte';
@@ -42,23 +41,28 @@
 	// "scene" is the stored value for the construction film (it used to be a 3D scene).
 	const mode = $derived(hero?.mediaMode ?? 'scene');
 
+	const windows = $derived(stepWindows(steps.map((s) => s.stage)));
+	/** Each step is as tall as its part of the film is long, so the film runs at an even pace. */
+	const seconds = (i: number) => (windows[i] ? windows[i][1] - windows[i][0] : 4).toFixed(2);
+
 	let section: HTMLElement | undefined = $state();
 	let heroEl: HTMLElement | undefined = $state();
-	let videos: HTMLVideoElement[] = $state([]);
+	let previewVideos: HTMLVideoElement[] = $state([]);
+	let hdVideos: HTMLVideoElement[] = $state([]);
 	let posterEl: HTMLImageElement | undefined = $state();
 	let introEl: HTMLDivElement | undefined = $state();
+	let cueEl: HTMLAnchorElement | undefined = $state();
 	let stepEls: HTMLElement[] = $state([]);
 	let active = $state(-1);
-	let heroProgress = $state(0);
 	/** Set when the film is skipped (reduced motion, data saver). */
 	let stillMode = $state(false);
 	/** Still for the active step: the whole story in still mode, and the stand-in while the
 	 *  part of the film the visitor has scrolled to is still downloading. */
 	let still = $state<string>(FILM.poster);
-	/** Film segment on screen (-1 = none yet, the poster shows). */
-	let current = $state(-1);
-	/** The segment the scroll position needs has not downloaded yet. */
+	/** The part of the film the scroll position needs has not downloaded yet. */
 	let waiting = $state(false);
+	/** A film frame is on screen, so the poster can go. */
+	let playing = $state(false);
 	const showStill = $derived(stillMode || (waiting && active >= 0));
 	/** The still on screen has loaded. Until then the frame underneath stays visible, so the
 	 *  stage is never blank while a still downloads. */
@@ -67,197 +71,124 @@
 
 	onMount(() => {
 		if (!section || !heroEl || mode !== 'scene') return;
-		const windows = stepWindows(steps.map((s) => s.stage));
 		const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
 			.connection;
 		stillMode = prefersReducedMotion() || !!connection?.saveData;
-
-		let disposed = false;
-		let visible = true;
-		let measureRaf = 0;
-		let tickRaf = 0;
-		const loaded: boolean[] = [];
-		const objectUrls: string[] = [];
-		let target = 0; // film time the scroll position asks for
-		let shown = 0; // eased film time actually displayed
 		// Matches the CSS breakpoint where the film switches from letterboxed to full-bleed.
 		const landscape = window.matchMedia('(min-aspect-ratio: 5/4)');
 
-		const measure = () => {
-			measureRaf = 0;
-			const line = window.innerHeight * 0.55;
-			const hr = heroEl!.getBoundingClientRect();
-			heroProgress = Math.min(1, Math.max(0, -hr.top / (hr.height * 0.85)));
-			let index = -1;
-			let frac = 0;
-			// Portrait: the film is letterboxed at the top, so fade step cards out as they scroll
-			// up into it rather than letting them cover the building.
-			const filmBottom =
-				!landscape.matches && posterEl ? posterEl.getBoundingClientRect().bottom : 0;
-			// The process label, heading and intro fade line by line the same way as they scroll
-			// up over the film.
-			// Inline opacity only while fading, so it never overrides the scroll-reveal animation.
-			for (const el of introEl?.children ?? []) {
-				const fade = filmBottom
-					? Math.max(0, (el.getBoundingClientRect().top - filmBottom + 24) / 96)
-					: 1;
-				(el as HTMLElement).style.opacity = fade < 1 ? String(fade) : '';
-			}
-			stepEls.forEach((el, i) => {
-				const r = el.getBoundingClientRect();
-				if (r.top <= line) {
-					index = i;
-					frac = Math.min(1, Math.max(0, (line - r.top) / r.height));
-				}
-				const card = el.firstElementChild as HTMLElement | null;
-				if (!card) return;
-				if (filmBottom) {
-					const top = card.getBoundingClientRect().top;
-					card.style.opacity = String(Math.min(1, Math.max(0, (top - filmBottom + 24) / 96)));
-				} else if (card.style.opacity) {
-					card.style.opacity = '';
-				}
+		/* Layout is read once per resize, never while scrolling, so the scroll stays smooth. */
+		let anchors: Anchor[] = [[0, 0]];
+		let stepStarts: number[] = [];
+		let heroHeight = 1;
+		let storyTop = 0;
+		const layout = () => {
+			const y = window.scrollY;
+			const vh = window.innerHeight;
+			const r = section!.getBoundingClientRect();
+			storyTop = r.top + y;
+			heroHeight = heroEl!.offsetHeight;
+			// A step becomes active when its top passes just below the middle of the screen.
+			stepStarts = stepEls.map((el) => el.getBoundingClientRect().top + y - vh * 0.55);
+			anchors = scrollAnchors({
+				top: storyTop,
+				end: storyTop + (steps.length ? r.height - vh : heroHeight),
+				steps: stepStarts,
+				windows
 			});
-			active = index;
-			target = filmTime({ heroProgress, index, frac, windows });
-			// Show where the step ends up rather than a mid-transition frame.
-			const next = index < 0 ? FILM.poster : stillAt(windows[index][1]);
-			if (next !== still) {
-				still = next;
-				stillLoaded = false;
+		};
+		const relayout = () => {
+			layout();
+			update();
+		};
+
+		let raf = 0;
+		const update = () => {
+			raf = 0;
+			const y = window.scrollY;
+			const index = stepStarts.findLastIndex((start) => y >= start);
+			if (index !== active) {
+				active = index;
+				// Show where the step ends up rather than a mid-transition frame.
+				const next = index < 0 ? FILM.poster : stillAt(windows[index][1]);
+				if (next !== still) {
+					still = next;
+					stillLoaded = false;
+				}
 			}
-			startTick();
+			if (cueEl) cueEl.style.opacity = String(1 - Math.min(1, ((y - storyTop) / heroHeight) * 2.4));
+			if (!landscape.matches) fadeUnderFilm();
+			player?.seek(filmTimeAt(y, anchors));
 		};
 		const schedule = () => {
-			if (!measureRaf) measureRaf = requestAnimationFrame(measure);
+			raf ||= requestAnimationFrame(update);
 		};
 
-		// Ease the displayed time towards the target so fast scrolls glide instead of jumping,
-		// and only issue a new seek once the previous one has finished. Each segment is its own
-		// <video>; crossing a boundary shows the next one once it has its frame ready.
-		const tick = () => {
-			tickRaf = 0;
-			if (!visible || stillMode) return;
-			const diff = target - shown;
-			// Ease small moves so scrolling glides; jump straight there on big moves (fast scroll,
-			// scrollbar drag, anchor links) so the film never trails seconds behind the page.
-			shown = Math.abs(diff) < 1 / 48 || Math.abs(diff) > 1.5 ? target : shown + diff * 0.2;
-			const seg = segmentAt(shown);
-			const v = videos[seg];
-			if (loaded[seg] && v) {
-				const t = segmentTime(shown, seg);
-				// Crossing into a segment that is parked on (or next to) the frame needed: show it
-				// straight away, then refine, so a boundary never holds on the previous frame.
-				if (seg !== current && !v.seeking && Math.abs(v.currentTime - t) < 0.25) current = seg;
-				if (!v.seeking && Math.abs(v.currentTime - t) > 1 / 60) v.currentTime = t;
-				if (seg !== current && !v.seeking) current = seg;
-				// Park the neighbouring segment on its joining frame as a boundary approaches.
-				const { start, end } = SEGMENTS[seg];
-				const near = shown > end - 0.6 ? seg + 1 : shown < start + 0.6 ? seg - 1 : -1;
-				const n = videos[near];
-				if (n && near !== current && loaded[near] && !n.seeking) {
-					const join = near > seg ? 0 : segmentTime(Infinity, near);
-					if (Math.abs(n.currentTime - join) > 1 / 60) n.currentTime = join;
-				}
-				// Keep the stand-in still up until the right segment is actually on screen.
-				if (seg === current) waiting = false;
-			} else {
-				waiting = true;
-			}
-			if (shown !== target || (loaded[seg] && seg !== current)) {
-				tickRaf = requestAnimationFrame(tick);
+		// Portrait: the film is letterboxed at the top, so the intro lines and step cards fade out
+		// as they scroll up into it rather than covering the building. Inline opacity is only set
+		// while fading, so it never overrides the scroll-reveal animation.
+		const fadeUnderFilm = () => {
+			const filmBottom = posterEl?.getBoundingClientRect().bottom ?? 0;
+			const els = [...(introEl?.children ?? []), ...stepEls.map((el) => el.firstElementChild)];
+			for (const el of els as (HTMLElement | null)[]) {
+				if (!el) continue;
+				const fade = Math.max(0, (el.getBoundingClientRect().top - filmBottom + 24) / 96);
+				el.style.opacity = fade < 1 ? String(fade) : '';
 			}
 		};
-		const startTick = () => {
-			if (!tickRaf && visible) tickRaf = requestAnimationFrame(tick);
+		const clearFades = () => {
+			for (const el of [...(introEl?.children ?? []), ...stepEls.map((e) => e.firstElementChild)])
+				(el as HTMLElement | null)?.style.removeProperty('opacity');
 		};
+
+		layout();
+		const player = stillMode
+			? undefined
+			: createFilmPlayer({
+					preview: previewVideos,
+					hd: hdVideos,
+					start: filmTimeAt(window.scrollY, anchors),
+					onwaiting: (w) => {
+						waiting = w;
+						if (!w) playing = true;
+					}
+				});
+		if (player) waiting = true;
+		update();
 
 		window.addEventListener('scroll', schedule, { passive: true });
-		window.addEventListener('resize', schedule, { passive: true });
-		measure();
-
-		const io = new IntersectionObserver(([entry]) => {
-			visible = entry.isIntersecting;
-			startTick();
-		});
+		window.addEventListener('resize', relayout, { passive: true });
+		landscape.addEventListener('change', clearFades);
+		// Web fonts and late content change the height of the story after the first layout.
+		const ro = new ResizeObserver(relayout);
+		ro.observe(section);
+		const io = new IntersectionObserver(([entry]) => player?.setVisible(entry.isIntersecting));
 		io.observe(section);
 
-		// Download the film segment by segment into memory, starting with the one the visitor is
-		// at. Scrubbing a stream skips scenes whenever the visitor scrolls past what has buffered
-		// (every seek beyond it waits on the network); from memory every frame is instant. A
-		// part that has not arrived yet shows its stage still. If a download fails, that
-		// segment streams instead; if it cannot play at all, its still stays.
-		const loadSegment = async (variant: FilmVariant, i: number) => {
-			const v = videos[i];
-			if (!v) return;
-			let src = segmentSrc(variant, i);
-			try {
-				const res = await fetch(src);
-				if (!res.ok || !res.body) throw new Error(`film ${res.status}`);
-				// Read the body as a stream: some browsers fail one-shot reads of large bodies.
-				const reader = res.body.getReader();
-				const chunks: BlobPart[] = [];
-				for (;;) {
-					const { done, value } = await reader.read();
-					if (done) break;
-					if (disposed) return void reader.cancel();
-					chunks.push(value as Uint8Array<ArrayBuffer>);
-				}
-				src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
-				objectUrls.push(src);
-			} catch {
-				/* stream it instead */
-			}
-			if (disposed) return;
-			await new Promise<void>((resolve) => {
-				v.addEventListener('loadeddata', () => resolve(), { once: true });
-				v.addEventListener('error', () => resolve(), { once: true });
-				v.preload = 'auto';
-				v.src = src;
-			});
-			if (disposed || v.error) return;
-			// iOS only paints seeked frames once the element has played. Never wait on it,
-			// though: browsers can leave play() pending indefinitely for a muted video that is not
-			// visible yet. The segment is still hidden at this point.
-			const played = v.play();
-			played?.catch(() => {
-				/* autoplay refused; seeking still works */
-			});
-			await Promise.race([played, new Promise((r) => setTimeout(r, 400))]).catch(() => {});
-			if (disposed) return;
-			v.pause();
-			// Park on the frame nearest the current position so crossing into it is instant.
-			v.currentTime = segmentTime(shown, i);
-			loaded[i] = true;
-			startTick();
-		};
-		const load = async () => {
-			// One version for the whole film (resolution for this screen, best codec it decodes).
-			const variant = await pickFilmVariant();
-			for (const i of loadOrder(target)) {
-				if (disposed || stillMode) return;
-				await loadSegment(variant, i);
-			}
-		};
-		const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 200));
-		idle(() => void load());
-
 		return () => {
-			disposed = true;
-			cancelAnimationFrame(measureRaf);
-			cancelAnimationFrame(tickRaf);
+			cancelAnimationFrame(raf);
+			ro.disconnect();
 			io.disconnect();
 			window.removeEventListener('scroll', schedule);
-			window.removeEventListener('resize', schedule);
-			for (const v of videos) {
-				if (!v) continue;
-				v.removeAttribute('src');
-				v.load();
-			}
-			for (const url of objectUrls) URL.revokeObjectURL(url);
+			window.removeEventListener('resize', relayout);
+			landscape.removeEventListener('change', clearFades);
+			player?.destroy();
 		};
 	});
 </script>
+
+<svelte:head>
+	{#if mode === 'scene'}
+		<!-- Start the first part of the film before the scripts run. -->
+		<link
+			rel="preload"
+			as="fetch"
+			href={previewSrc(0)}
+			crossorigin="anonymous"
+			media="(prefers-reduced-motion: no-preference)"
+		/>
+	{/if}
+</svelte:head>
 
 <section
 	bind:this={section}
@@ -299,28 +230,33 @@
 					height={FILM.height}
 					fetchpriority="high"
 					decoding="async"
-					class={cx('film-frame', (current >= 0 || stillCovers) && 'opacity-0')}
+					class={cx('film-frame', (playing || stillCovers) && 'opacity-0')}
 				/>
 				{#if !stillMode}
-					<!-- One element per film segment; only the one on screen is visible. Segments
-					     switch without a transition: neighbouring frames are continuous. -->
-					{#each SEGMENTS as segment, i (segment.start)}
-						<video
-							bind:this={videos[i]}
-							class={cx('film-frame', i === current && !stillCovers ? 'opacity-100' : 'opacity-0')}
-							muted
-							playsinline
-							preload="none"
-							disablepictureinpicture
-							disableremoteplayback
-							tabindex="-1"
-						></video>
-					{/each}
+					<!-- Two stacked copies of the film, one element per segment; the player shows one
+					     segment of each. Hidden under a still, since on portrait screens a frame's
+					     faded edge would let it ghost through. -->
+					<div class={cx('absolute inset-0', stillCovers && 'opacity-0')}>
+						{#snippet segments(videos: HTMLVideoElement[])}
+							{#each SEGMENTS as segment, i (segment.start)}
+								<video
+									bind:this={videos[i]}
+									class="film-frame opacity-0"
+									muted
+									playsinline
+									preload="none"
+									disablepictureinpicture
+									disableremoteplayback
+									tabindex="-1"
+								></video>
+							{/each}
+						{/snippet}
+						{@render segments(previewVideos)}
+						{@render segments(hdVideos)}
+					</div>
 				{/if}
 				<!-- Stills: the whole story for reduced motion / data saver, and the stand-in for any
-				     part of the film that is still downloading. The film underneath is hidden
-				     meanwhile, since on portrait screens a frame's faded edge would let it ghost
-				     through. -->
+				     part of the film that is still downloading. -->
 				{#if showStill}
 					{#key still}
 						<img
@@ -352,6 +288,15 @@
 						{hero.coordinatesLabel}
 					</p>{/if}
 			</div>
+
+			{#if waiting && !stillMode && mode === 'scene'}
+				<p
+					class="film-loading absolute top-[calc(var(--spacing-header)+1.25rem)] left-gutter inline-flex items-center gap-2 rounded-pill bg-ink-900/80 px-3 py-1.5 font-mono text-label text-limestone-200 uppercase"
+				>
+					<span class="size-1.5 animate-pulse rounded-full bg-copper-400"></span>
+					Loading the film
+				</p>
+			{/if}
 
 			<!-- Stage rail (desktop) -->
 			{#if steps.length}
@@ -413,9 +358,9 @@
 				</div>
 			</div>
 			<a
+				bind:this={cueEl}
 				href="#process"
 				class="mt-[clamp(1.25rem,6svh,4rem)] inline-flex items-center gap-3 self-start font-mono text-label text-limestone-300 uppercase [@media(max-height:640px)]:hidden"
-				style:opacity={1 - heroProgress * 2}
 			>
 				<span
 					class="relative grid size-10 place-items-center overflow-hidden rounded-full border border-limestone-100/30"
@@ -438,12 +383,13 @@
 							{process.intro}
 						</p>{/if}
 				</div>
-				<ol class="mt-[20svh] flex flex-col">
+				<ol class="mt-[8svh] flex flex-col">
 					{#each steps as step, i (step._key)}
 						<li
 							bind:this={stepEls[i]}
 							id="stage-{i + 1}"
-							class="flex min-h-[110svh] items-end pb-[42svh] lg:min-h-[95svh] lg:items-center lg:pb-0"
+							class="story-step flex items-end pb-[42svh] lg:items-center lg:pb-0"
+							style:--seconds={seconds(i)}
 							aria-current={i === active ? 'step' : undefined}
 						>
 							<article
@@ -490,6 +436,19 @@
 </section>
 
 <style>
+	/* Scroll distance per second of film, with a floor so short stages can still be read. */
+	.story-step {
+		min-height: max(90svh, calc(var(--seconds) * 22svh));
+	}
+	@media (min-width: 64rem) {
+		.story-step {
+			min-height: max(80svh, calc(var(--seconds) * 20svh));
+		}
+	}
+	/* Only tell visitors about loading when it takes long enough to notice. */
+	.film-loading {
+		animation: still-in 300ms ease-out 1.2s both;
+	}
 	/* Portrait screens: the 16:9 film sits letterboxed under the header.
 	   Landscape screens: full-bleed, with the building in the right third. */
 	.film-frame {

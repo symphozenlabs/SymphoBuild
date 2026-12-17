@@ -6,8 +6,10 @@ import {
 	VARIANTS,
 	STAGE_WINDOWS,
 	filmHeightFor,
-	filmTime,
+	filmTimeAt,
 	loadOrder,
+	previewSrc,
+	scrollAnchors,
 	segmentAt,
 	segmentSrc,
 	segmentTime,
@@ -28,18 +30,45 @@ describe('hero film timeline', () => {
 	// The live Sanity content before the Aftercare step was added: six steps, no aftercare.
 	const SIX = ['design', 'approvals', 'structure', 'envelope', 'finishes', 'handover'];
 
-	it('plays the opening seconds while the hero scrolls away', () => {
-		const windows = stepWindows(SEEDED);
-		expect(filmTime({ heroProgress: 0, index: -1, frac: 0, windows })).toBe(0);
-		expect(filmTime({ heroProgress: 1, index: -1, frac: 0, windows })).toBe(HERO_SPAN);
-		expect(filmTime({ heroProgress: 4, index: -1, frac: 0, windows })).toBe(HERO_SPAN);
+	/** A story with 900 px screens: the hero and intro, then steps of 1000 px each. */
+	const layout = (stages: string[]) => {
+		const windows = stepWindows(stages);
+		const steps = stages.map((_, i) => 1700 + i * 1000);
+		const end = 1700 + stages.length * 1000;
+		return { windows, steps, end, anchors: scrollAnchors({ top: 0, end, steps, windows }) };
+	};
+
+	it('shows the first frame at the top and the last one as the stage lets go', () => {
+		const { anchors, end } = layout(SEEDED);
+		expect(filmTimeAt(-50, anchors)).toBe(0);
+		expect(filmTimeAt(0, anchors)).toBe(0);
+		expect(filmTimeAt(end, anchors)).toBe(FILM.duration);
+		expect(filmTimeAt(end + 500, anchors)).toBe(FILM.duration);
 	});
 
-	it('maps each stage to its window and interpolates within it', () => {
-		const windows = stepWindows(SEEDED);
+	it('starts each stage as its step becomes active and interpolates within it', () => {
+		const { anchors, steps } = layout(SEEDED);
 		const [a, b] = STAGE_WINDOWS.envelope;
-		expect(windows[3]).toEqual([a, b]);
-		expect(filmTime({ heroProgress: 1, index: 3, frac: 0.5, windows })).toBeCloseTo((a + b) / 2);
+		expect(filmTimeAt(steps[0], anchors)).toBeCloseTo(HERO_SPAN);
+		expect(filmTimeAt(steps[3], anchors)).toBeCloseTo(a);
+		expect(filmTimeAt(steps[3] + 500, anchors)).toBeCloseTo((a + b) / 2);
+	});
+
+	it('moves the film with every bit of scrolling: no dead stretches and no jumps', () => {
+		for (const stages of [SEEDED, SIX]) {
+			const { anchors, end } = layout(stages);
+			for (let y = 0; y < end; y += 100) {
+				const step = filmTimeAt(y + 100, anchors) - filmTimeAt(y, anchors);
+				expect(step).toBeGreaterThan(0.1);
+				expect(step).toBeLessThan(1.1);
+			}
+		}
+	});
+
+	it('copes with a story that has no steps', () => {
+		const anchors = scrollAnchors({ top: 0, end: 0, steps: [], windows: [] });
+		expect(filmTimeAt(0, anchors)).toBe(0);
+		expect(filmTimeAt(900, anchors)).toBe(HERO_SPAN);
 	});
 
 	it('plays the film continuously from the hero to the last frame', () => {
@@ -116,6 +145,7 @@ describe('hero film timeline', () => {
 			expect(ids).toEqual([`${height}-av1`, `${height}-avc`]);
 		}
 		expect(segmentSrc('720-av1', 0)).toMatch(/^\/hero\/film\/720-av1\/1\.mp4\?v=/);
+		expect(previewSrc(6)).toMatch(/^\/hero\/film\/preview\/7\.mp4\?v=/);
 	});
 
 	it('downloads the segment in view first, then onwards, then earlier ones', () => {

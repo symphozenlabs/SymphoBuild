@@ -14,6 +14,9 @@
 		const io = new IntersectionObserver(
 			(entries) => {
 				for (const e of entries) if (e.isIntersecting) active = e.target.id;
+				// Back above the first section: nothing is current.
+				const first = document.getElementById(items[0]?.id ?? '');
+				if (first && first.getBoundingClientRect().top > window.innerHeight * 0.4) active = '';
 			},
 			{ rootMargin: '-35% 0px -60% 0px' }
 		);

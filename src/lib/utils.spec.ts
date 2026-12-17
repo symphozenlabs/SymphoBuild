@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fileUrl, imageProps, parseAssetRef } from '$lib/sanity/image';
+import { fileUrl, imageProps, imageRatio, parseAssetRef } from '$lib/sanity/image';
 import { formatArea, formatBedrooms, slugify, toEmbedUrl, whatsappLink } from './utils';
 
 describe('whatsappLink', () => {
@@ -68,19 +68,24 @@ describe('image pipeline', () => {
 	});
 	it('serves demo assets locally with intrinsic dimensions', () => {
 		const props = imageProps(
-			{ alt: 'A tower', asset: { _ref: 'image-demohero_tower-2400x1500-jpg' } },
+			{ alt: 'A house', asset: { _ref: 'image-demoramya_exterior_day-1536x1024-jpg' } },
 			{ aspect: 16 / 9 }
 		);
 		expect(props).toMatchObject({
-			src: '/demo/hero_tower.jpg',
-			width: 2400,
-			height: 1350,
-			alt: 'A tower'
+			src: '/work/ramya_exterior_day.jpg',
+			width: 1536,
+			height: 864,
+			alt: 'A house'
 		});
-		expect(props?.srcset).toContain('/demo/hero_tower-800.jpg 800w');
+		expect(props?.srcset).toContain('/work/ramya_exterior_day-800.jpg 800w');
 	});
-	it('resolves demo files', () => {
-		expect(fileUrl('file-demobrochure_sample-pdf')).toBe('/demo/brochure_sample.pdf');
+	it('knows the ratio of an image, including a crop set in Studio', () => {
+		const asset = { _ref: 'image-abc-1000x2000-jpg' };
+		expect(imageRatio({ asset })).toBe(0.5);
+		expect(imageRatio({ asset, crop: { top: 0.5, bottom: 0, left: 0, right: 0 } })).toBe(1);
+		expect(imageRatio(null)).toBe(1.5);
+	});
+	it('resolves files', () => {
 		expect(fileUrl(null, 'https://cdn.sanity.io/files/x/y/z.pdf')).toBe(
 			'https://cdn.sanity.io/files/x/y/z.pdf'
 		);

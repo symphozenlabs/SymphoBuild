@@ -15,7 +15,7 @@
 	const settings = $derived(page.data.settings as SiteSettings);
 	const options = $derived(
 		((page.data.projectOptions as ProjectOption[]) ?? [])
-			.filter((p) => p.status !== 'completed')
+			.filter((p) => p.status && p.status !== 'completed')
 			.map((p) => ({ value: p.slug, label: p.title }))
 	);
 	const unitOptions = $derived.by(() => {

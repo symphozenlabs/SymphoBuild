@@ -62,11 +62,12 @@ Editors choose which stage each process step plays (**Home page → Process & co
 How the film degrades and performs:
 
 - **First paint / no JS:** the film's first frame is the LCP image, and all step content stays readable in normal document flow.
+- **Plays from the first scroll:** a small 720p copy of every segment (`static/hero/film/preview/`, 17.6 MB in all, the first 2 MB) loads first and stands in until the full-quality segment for that stage arrives, so scrolling straight after opening always moves the scene. The player is [`src/lib/film-player.ts`](src/lib/film-player.ts).
 - **Loading:** the film is split into seven stage-sized segments, encoded in four versions under `static/hero/film/`: 1080p and 720p, each in AV1 and H.264, all visually identical at the size they are shown (VMAF ≈ 97+ against the master). Each visitor gets the smallest that suits them: 720p where the film is drawn no wider than about 1,400 device pixels (phones, small laptops), and AV1 only where the device decodes it in hardware, else H.264, which plays everywhere (software AV1 plays fine but each seek takes 5–8× longer than H.264, which makes scrubbing choppy). A phone downloads roughly a third of the 1080p H.264 bytes. The segments download one after another, starting with the stage on screen, and are held in memory, so every seek is instant and no scene is skipped. A stage whose segment has not arrived yet shows its still until it does. A keyframe every 16 frames keeps backward scrubbing smooth; large jumps (fast scrolls, anchor links) seek straight to the target instead of easing. WebP/AVIF image sequences and WebRTC streaming were measured and rejected: image sequences came out 2–4× larger at lower quality, and WebRTC adds a network round trip to every scroll.
 - **Phones:** in portrait the 16:9 film sits letterboxed at the top of the screen, above the docked step card.
 - **Reduced motion or data saver:** the film is not downloaded; a still from the film cross-fades in for each step.
 
-To rebuild the film, keep the source clips in `assets-src/hero-video/` (git-ignored: 720p originals in `clips/`, 1080p upscales in `clips-1080/`), run its `stitch.sh` to make the master, then `segments.sh` to cut all four web versions (its frame `CUTS` must match `CUTS` in `hero-film.ts`; AV1 takes about half an hour), and bump `VERSION` in `hero-film.ts`.
+To rebuild the film, keep the source clips in `assets-src/hero-video/` (git-ignored: 720p originals in `clips/`, 1080p upscales in `clips-1080/`), run its `stitch.sh` to make the master, then `segments.sh` to cut all four web versions and `preview.sh` for the 720p stand-in (its frame `CUTS` must match `CUTS` in `hero-film.ts`; AV1 takes about half an hour), and bump `VERSION` and `PREVIEW_VERSION` in `hero-film.ts`.
 
 Other motion is built with transforms and opacity only. It includes:
 
@@ -123,7 +124,7 @@ Practical notes:
 
 1. Clear **Site settings → Demo / announcement notice**. This removes the "Demo content" notice.
 2. Replace every contact detail, the address and map coordinates, business figures (years, homes delivered, sq ft), team profiles, testimonials, and RERA and approval numbers. All demo values are marked `[Demo]`, `Demo profile` or `[Replace …]`.
-3. Replace the images. Every placeholder is stamped **"DEMO IMAGE · REPLACE IN SANITY"**. Upload real photography with the same field, set the hotspot and write alt text.
+3. Add to the photos. The site uses the client's own pictures: finished work, and renders labelled "Design views" (**Project → Pictures are**). Images keep their own shape in galleries and on project pages; nothing needs cropping. Write alt text and a caption for each. For a Day / Dusk switch, add **Cover image after dark**. To put a photo on the home page, switch on **Gallery image → Show on the home page**.
 4. Replace each project's sample brochure PDF.
 5. Have your legal advisor review the Privacy policy and Terms. They are templates.
 
@@ -167,17 +168,17 @@ The four enquiry flows (consultation or site visit, project enquiry, landowner/J
 
 ## 8. Scripts
 
-| Command                                         | What it does                                                                                                                 |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                                   | Start the website                                                                                                            |
-| `npm run build` / `npm run preview`             | Production build and local preview                                                                                           |
-| `npm run check`                                 | Type-check (svelte-check)                                                                                                    |
-| `npm run lint` / `npm run format`               | Prettier and ESLint                                                                                                          |
-| `npm test`                                      | Unit tests: lead validation and spam defences, filters, utilities, image pipeline, and every GROQ query run against the seed |
-| `node scripts/generate-demo-images.ts`          | Regenerate the placeholder images in `static/demo`                                                                           |
-| `cd studio && npm run dev` / `build` / `deploy` | Studio                                                                                                                       |
-| `cd studio && npm run typecheck`                | Type-check the Studio                                                                                                        |
-| `cd studio && npm run seed`                     | Import the sample content                                                                                                    |
+| Command                                               | What it does                                                                                                                 |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                         | Start the website                                                                                                            |
+| `npm run build` / `npm run preview`                   | Production build and local preview                                                                                           |
+| `npm run check`                                       | Type-check (svelte-check)                                                                                                    |
+| `npm run lint` / `npm run format`                     | Prettier and ESLint                                                                                                          |
+| `npm test`                                            | Unit tests: lead validation and spam defences, filters, utilities, image pipeline, and every GROQ query run against the seed |
+| `node --env-file=.env scripts/publish-client-work.ts` | Show what publishing the bundled projects and photos to Sanity would change; add `--apply` to back up and publish            |
+| `cd studio && npm run dev` / `build` / `deploy`       | Studio                                                                                                                       |
+| `cd studio && npm run typecheck`                      | Type-check the Studio                                                                                                        |
+| `cd studio && npm run seed`                           | Import the sample content                                                                                                    |
 
 ## 9. Deployment
 
@@ -223,6 +224,6 @@ studio/
   schemaTypes/                Documents, reusable objects, page-builder sections
   structure.ts                Desk structure (singletons, leads inbox, grouped lists)
   seed/build-seed.ts          Converts the shared seed into an importable NDJSON
-scripts/generate-demo-images.ts
-static/demo/                  Generated placeholder imagery + sample brochure
+scripts/publish-client-work.ts  Publishes the bundled projects and photos to Sanity
+static/work/                  The client's project photos (full size and 800 px)
 ```

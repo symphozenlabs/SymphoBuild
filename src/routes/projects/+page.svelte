@@ -30,13 +30,19 @@
 		goto(qs ? `?${qs}` : '/projects', { keepFocus: true, noScroll: true, replaceState: true });
 	}
 
+	/** The pill row filters by stage when the catalogue spans several, otherwise by type. */
+	const pills = $derived(
+		data.options.statuses.length > 1
+			? { name: 'status', label: 'Status', options: data.options.statuses, value: f.status }
+			: { name: 'type', label: 'Property type', options: data.options.types, value: f.type }
+	);
 	const selects = $derived(
 		[
 			{ name: 'type', label: 'Property type', options: data.options.types, value: f.type },
 			{ name: 'city', label: 'Location', options: data.options.cities, value: f.city },
 			{ name: 'bhk', label: 'Bedrooms', options: data.options.bhks, value: f.bhk },
 			{ name: 'budget', label: 'Budget', options: data.options.budgets, value: f.budget }
-		].filter((s) => s.options.length > 1 || s.value)
+		].filter((s) => s.name !== pills.name && (s.options.length > 1 || s.value))
 	);
 </script>
 
@@ -64,17 +70,17 @@
 		aria-label="Filter projects"
 	>
 		<fieldset>
-			<legend class="sr-only">Status</legend>
+			<legend class="sr-only">{pills.label}</legend>
 			<div class="-mx-1 flex [scrollbar-width:none] gap-1.5 overflow-x-auto px-1 pb-1">
-				{#each [{ value: '', label: 'All', count: data.total }, ...data.options.statuses] as opt (opt.value)}
+				{#each [{ value: '', label: 'All', count: data.total }, ...pills.options] as opt (opt.value)}
 					<label
 						class="relative inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-pill border border-ink-900/15 px-4 text-sm font-medium transition-colors hover:border-ink-900/40 has-checked:border-ink-900 has-checked:bg-ink-900 has-checked:text-limestone-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-copper-500"
 					>
 						<input
 							type="radio"
-							name="status"
+							name={pills.name}
 							value={opt.value}
-							checked={f.status === opt.value}
+							checked={pills.value === opt.value}
 							class="sr-only"
 						/>
 						{opt.label}
@@ -83,7 +89,12 @@
 				{/each}
 			</div>
 		</fieldset>
-		<div class="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]">
+		<div
+			class={cx(
+				'grid grid-cols-2 gap-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]',
+				(selects.length > 0 || activeCount > 0) && 'mt-3'
+			)}
+		>
 			{#each selects as s (s.name)}
 				<div>
 					<label for="filter-{s.name}" class="sr-only">{s.label}</label>
@@ -131,14 +142,14 @@
 		aria-busy={loading}
 	>
 		{#if data.projects.length}
-			<ul class="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+			<ul class="grid gap-x-8 gap-y-16 md:grid-cols-2">
 				{#each data.projects as project, i (project._id)}
 					<li
 						animate:flip={{ duration: dur(600) }}
 						in:scale={{ start: 0.96, duration: dur(500), delay: dur(i * 40) }}
 						out:fade={{ duration: dur(200) }}
 					>
-						<ProjectCard {project} index={i} headingLevel="h3" />
+						<ProjectCard {project} headingLevel="h3" sizes="(min-width: 768px) 50vw, 100vw" />
 					</li>
 				{/each}
 			</ul>

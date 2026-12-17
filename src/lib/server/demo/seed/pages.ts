@@ -57,12 +57,12 @@ export const pages: SeedDoc[] = [
 		title: 'Projects',
 		hero: {
 			eyebrow: 'Portfolio',
-			heading: 'Addresses we have drawn, built and handed over.',
+			heading: 'Homes and workplaces, drawn and built.',
 			intro:
-				'Filter by status, type, location, size or budget. Every project page lists its approvals, specifications and construction progress.'
+				'Residences and workplaces by our studio. Design views are marked as such; everything else was photographed on site.'
 		},
 		seoDescription:
-			'Explore apartments, villas, gated communities, plots and commercial projects by Spacecraft Associates — upcoming, ongoing, completed and ready to move.'
+			'Residences and commercial interiors by Spacecraft Associates: design views and photographs of finished homes, kitchens, ceilings and offices.'
 	}),
 	page({
 		id: 'services',
@@ -103,10 +103,11 @@ export const pages: SeedDoc[] = [
 		hero: {
 			eyebrow: 'Visual portfolio',
 			heading: 'Work, in progress and complete.',
-			intro: 'Exteriors, interiors, amenities and the construction stages in between.'
+			intro:
+				'Kitchens, ceilings, stairs, joinery and offices photographed on site, alongside the homes on our drawing board.'
 		},
 		seoDescription:
-			'A visual portfolio of Spacecraft Associates projects — exteriors, interiors, amenities and construction progress.'
+			'Photographs of homes and offices finished by Spacecraft Associates: kitchens, ceilings, living rooms, joinery and work in progress.'
 	}),
 
 	/* ── About ────────────────────────────────────────────────────────────── */
@@ -118,7 +119,7 @@ export const pages: SeedDoc[] = [
 			heading: 'Thoughtfully designed. Precisely built.',
 			intro:
 				'We specialize in creating distinctive residences through thoughtful architectural design, engineering expertise, and carefully coordinated construction.',
-			image: img('office', 'Placeholder illustration of the Spacecraft Associates studio building')
+			image: img('ramya_exterior_dusk')
 		},
 		sections: [
 			{
@@ -133,7 +134,7 @@ export const pages: SeedDoc[] = [
 						'At Spacecraft Associates, we combine architectural creativity with practical construction knowledge to guide your project from concept to completion.'
 					)
 				),
-				image: img('terracotta_house', 'Placeholder illustration of a contemporary villa at night'),
+				image: img('ramanan_exterior'),
 				imagePosition: 'right',
 				cta: cta('Discuss your dream home', '/contact#consultation', 'primary', 'consultation')
 			},
@@ -149,7 +150,7 @@ export const pages: SeedDoc[] = [
 						'From retail facades and showrooms to restaurants and interior environments, our work transforms commercial spaces into memorable experiences.'
 					)
 				),
-				image: img('meridian_works', 'Placeholder illustration of a commercial building at dusk'),
+				image: img('office_floor'),
 				imagePosition: 'left',
 				cta: cta('View commercial work', '/projects?type=commercial', 'secondary')
 			},
@@ -165,7 +166,7 @@ export const pages: SeedDoc[] = [
 						'That file became a habit, and the habit became a practice. Today every Spacecraft Associates project — an apartment tower or a single villa — is documented the same way.'
 					)
 				),
-				image: img('interior_living', 'Placeholder illustration of a finished living room'),
+				image: img('curved_kitchen_hall'),
 				imagePosition: 'right'
 			},
 			{
@@ -238,7 +239,7 @@ export const pages: SeedDoc[] = [
 						_key: k(),
 						year: '2022',
 						title: '1,000th home handed over',
-						description: 'At Lakeline Apartments, Singanallur.'
+						description: 'Across homes, villas and apartments.'
 					},
 					{
 						_key: k(),
@@ -310,12 +311,6 @@ export const pages: SeedDoc[] = [
 					},
 					{
 						_key: k(),
-						name: 'Tamarind Court site office',
-						address: '[Demo] Sathy Road, Saravanampatti, Coimbatore 641035',
-						hours: 'Daily, 10 am – 6 pm'
-					},
-					{
-						_key: k(),
 						name: 'Chennai liaison office',
 						address: '[Demo] Address to be added',
 						hours: 'By appointment'
@@ -342,7 +337,7 @@ export const pages: SeedDoc[] = [
 			heading: 'Quality is a set of checks, not an adjective.',
 			intro:
 				'Our standards, materials and inspection routines — written down so you can hold us to them.',
-			image: img('site_foundation', 'Placeholder illustration of foundation works')
+			image: img('curved_living_ceiling')
 		},
 		sections: [
 			{
@@ -469,7 +464,7 @@ export const pages: SeedDoc[] = [
 			heading: 'Your land, developed with you — not just on it.',
 			intro:
 				'Partner with Spacecraft Associates to turn a plot you own into homes or workplaces. We design, approve, fund and build; you share in the result.',
-			image: img('palm_grid_avenue', 'Placeholder illustration of a tree-lined development')
+			image: img('ramanan_driveway')
 		},
 		sections: [
 			{
@@ -554,12 +549,6 @@ export const pages: SeedDoc[] = [
 				_type: 'testimonialsSection',
 				heading: 'From our landowner partners',
 				testimonials: refs(['testimonial.4'])
-			},
-			{
-				_type: 'projectsSection',
-				eyebrow: 'Case study',
-				heading: 'Developed with landowners',
-				projects: refs(['project.palm-grid-enclave'])
 			},
 			{
 				_type: 'faqSection',

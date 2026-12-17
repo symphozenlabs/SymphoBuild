@@ -7,7 +7,7 @@ import { footer, homePage, navigation, siteSettings } from './settings.ts';
 import type { SeedDoc } from './helpers.ts';
 
 export type { SeedDoc } from './helpers.ts';
-export { DEMO_IMAGES } from './helpers.ts';
+export { PHOTOS } from './photos.ts';
 
 /** Every seed document, in dependency-friendly order. */
 export const seedDocuments: SeedDoc[] = [

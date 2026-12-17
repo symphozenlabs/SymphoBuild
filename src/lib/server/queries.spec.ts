@@ -2,9 +2,10 @@
  * Runs every production GROQ query against the demo dataset (groq-js). This guards
  * both the queries and the seed content that is imported into Sanity.
  */
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { demoFetch } from './demo/store';
-import { seedDocuments } from './demo/seed/index';
+import { PHOTOS, seedDocuments } from './demo/seed/index';
 import * as Q from './queries';
 
 describe('seed dataset', () => {
@@ -27,6 +28,13 @@ describe('seed dataset', () => {
 			}
 		};
 		seedDocuments.forEach(walk);
+		expect(missing).toEqual([]);
+	});
+
+	it('only uses photos that exist in static/work', () => {
+		const missing = Object.keys(PHOTOS).filter(
+			(name) => !existsSync(`static/work/${name}.jpg`) || !existsSync(`static/work/${name}-800.jpg`)
+		);
 		expect(missing).toEqual([]);
 	});
 
@@ -57,16 +65,19 @@ describe('GROQ queries (demo mode)', () => {
 
 	it('loads the home page with dereferenced content', async () => {
 		const r = await demoFetch<Record<string, { length: number } & unknown[]>>(Q.HOME_QUERY);
-		expect(r.featuredProjects.length).toBe(4);
+		expect(r.featuredProjects.length).toBe(3);
+		expect(r.work.length).toBe(10);
 		expect(r.services.length).toBe(7);
 		expect(r.posts.length).toBe(3);
 	});
 
-	it('loads a project with its construction updates but without the raw brochure asset', async () => {
-		const r = await demoFetch<Record<string, unknown>>(Q.PROJECT_QUERY, { slug: 'tamarind-court' });
-		expect(r.title).toBe('Tamarind Court');
-		expect((r.updates as unknown[]).length).toBe(3);
-		expect(r.hasBrochure).toBe(true);
+	it('loads a project with its construction updates without exposing the raw brochure asset', async () => {
+		const r = await demoFetch<Record<string, unknown>>(Q.PROJECT_QUERY, {
+			slug: 'curved-stair-home'
+		});
+		expect(r.title).toBe('Curved-Stair Home');
+		expect((r.updates as unknown[]).length).toBe(2);
+		expect(r.hasBrochure).toBe(false);
 		expect(r).not.toHaveProperty('brochure');
 	});
 
