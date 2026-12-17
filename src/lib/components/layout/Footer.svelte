@@ -3,6 +3,7 @@
 	import type { Footer, SiteSettings } from '$lib/types';
 	import { telLink, whatsappLink } from '$lib/utils';
 	import { reveal } from '$lib/motion/actions';
+	import Logo from './Logo.svelte';
 	import InstagramJournal from './InstagramJournal.svelte';
 
 	let {
@@ -33,9 +34,9 @@
 		{/if}
 		<div class="grid gap-14 border-b border-limestone-100/12 pt-section-sm pb-16 lg:grid-cols-12">
 			<div class="lg:col-span-5">
-				<p class="sheet-label">{settings.siteName}</p>
+				<Logo name={settings.siteName} layout="stacked" class="w-40 text-limestone-50 sm:w-44" />
 				{#if footer?.statement}
-					<p class="mt-6 max-w-[26ch] font-display text-display-md text-limestone-50" use:reveal>
+					<p class="mt-10 max-w-[26ch] font-display text-display-md text-limestone-50" use:reveal>
 						{footer.statement}
 					</p>
 				{/if}

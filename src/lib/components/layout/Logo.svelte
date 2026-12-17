@@ -1,41 +1,54 @@
 <!--
-	Spacecraft Associates mark: a drawing-sheet square holding three floor slabs and a single
-	copper fin — the building and the brand accent in one glyph. If an uploaded logo
-	exists in Site Settings it is used instead.
+	The Spacecraft Associates logo. `horizontal` sets the mark beside the name (header, as on the
+	firm's own drawings); `stacked` is the full logo with the tagline. The name takes the text
+	colour, so the logo works on light and dark. A logo uploaded in Site Settings replaces it.
 -->
 <script lang="ts">
-	import { imageUrl } from '$lib/sanity/image';
+	import { LOGO } from '$lib/brand';
+	import { imageRatio, imageUrl } from '$lib/sanity/image';
 	import type { SanityImage } from '$lib/types';
+	import { cx } from '$lib/utils';
 
 	let {
 		name = 'Spacecraft Associates',
 		logo,
+		layout = 'horizontal',
 		class: className = ''
-	}: { name?: string; logo?: SanityImage; class?: string } = $props();
-	const src = $derived(logo ? imageUrl(logo, 320) : undefined);
+	}: {
+		name?: string;
+		logo?: SanityImage;
+		layout?: 'horizontal' | 'stacked';
+		class?: string;
+	} = $props();
+	const src = $derived(logo ? imageUrl(logo, 480) : undefined);
 </script>
 
 {#if src}
-	<img {src} alt={logo?.alt || name} class="h-9 w-auto {className}" width="160" height="36" />
+	<img
+		{src}
+		alt={logo?.alt || name}
+		class={cx('w-auto', className)}
+		width={Math.round(imageRatio(logo) * 44)}
+		height="44"
+	/>
+{:else if layout === 'stacked'}
+	<svg viewBox="0 0 1026 728" class={className} fill-rule="evenodd" role="img" aria-label={name}>
+		<path d={LOGO.mark} class="fill-[#b1b3b3]" />
+		<path d={LOGO.name} fill="currentColor" />
+		<path d={LOGO.associates} fill="currentColor" opacity="0.6" />
+		<path d="M229 665h568v62H229z" class="fill-[#c5c6c6]" />
+		<path d={LOGO.tagline} class="fill-[#2b2a29]" />
+	</svg>
 {:else}
-	<span class="inline-flex items-center gap-3 {className}">
-		<svg viewBox="0 0 32 32" class="size-8 shrink-0" fill="none" aria-hidden="true">
-			<rect
-				x="1.5"
-				y="1.5"
-				width="29"
-				height="29"
-				rx="1"
-				stroke="currentColor"
-				stroke-width="1.5"
-			/>
-			<path d="M7 10.5h18M7 16h18M7 21.5h18" stroke="currentColor" stroke-width="1.5" />
-			<path d="M21 6.5v19" stroke="var(--color-copper-500)" stroke-width="2.5" />
-		</svg>
-		<span class="font-display text-[1.35rem] leading-none tracking-[-0.02em]">
-			{name.split(' ')[0]}<span class="font-light italic">
-				{name.split(' ').slice(1).join(' ')}</span
-			>
-		</span>
-	</span>
+	<svg viewBox="0 0 1850 402" class={className} fill-rule="evenodd" role="img" aria-label={name}>
+		<path
+			d={LOGO.mark}
+			transform="translate(-362 0)"
+			class="fill-[#9b9d9d] [.on-dark_&]:fill-[#b1b3b3]"
+		/>
+		<g transform="translate(382 -586) scale(1.43)" fill="currentColor">
+			<path d={LOGO.name} />
+			<path d={LOGO.associates} opacity="0.65" />
+		</g>
+	</svg>
 {/if}

@@ -58,7 +58,7 @@
 		name: settings.siteName,
 		legalName: settings.organization?.legalName,
 		url: data.siteUrl,
-		logo: `${data.siteUrl}/favicon.svg`,
+		logo: `${data.siteUrl}/logo.png`,
 		image: (() => {
 			const src = imageUrl(settings.seo?.image, 1200, 630);
 			return src ? (src.startsWith('http') ? src : `${data.siteUrl}${src}`) : undefined;

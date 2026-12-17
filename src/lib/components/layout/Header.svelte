@@ -99,7 +99,7 @@
 >
 	<div class="container-page flex h-header items-center justify-between gap-6">
 		<a href="/" class="relative z-10 shrink-0" aria-label="{settings.siteName} — home">
-			<Logo name={settings.logoText ?? settings.siteName} logo={settings.logo} />
+			<Logo name={settings.siteName} logo={settings.logo} class="h-10 sm:h-11" />
 		</a>
 
 		<nav aria-label="Main" class="hidden lg:block" {onfocusout}>
