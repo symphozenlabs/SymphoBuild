@@ -65,11 +65,9 @@
 					<li class="menu-item border-b border-limestone-100/12 py-4" style:--i={i}>
 						<a
 							href={item.href}
-							class="flex items-baseline gap-4 font-display text-4xl leading-tight"
+							class="flex items-baseline gap-4 font-display text-4xl leading-tight font-medium"
 						>
-							<span class="font-mono text-label text-copper-400"
-								>{String(i + 1).padStart(2, '0')}</span
-							>
+							<span class="text-label text-copper-400">{String(i + 1).padStart(2, '0')}</span>
 							{item.label}
 						</a>
 						{#if item.children?.length}

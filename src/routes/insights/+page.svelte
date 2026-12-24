@@ -57,13 +57,13 @@
 	</nav>
 
 	{#if featured}
-		<div class="mt-12 border-b border-ink-900/12 pb-16" use:reveal>
+		<div class="mt-8 border-b border-ink-900/12 pb-10" use:reveal>
 			<PostCard post={featured} large headingLevel="h2" />
 		</div>
 	{/if}
 
 	{#if rest.length}
-		<ul class="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+		<ul class="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
 			{#each rest as post, i (post._id)}
 				<li use:reveal={{ delay: (i % 3) * 90 }}><PostCard {post} headingLevel="h2" /></li>
 			{/each}
@@ -78,13 +78,13 @@
 	{/if}
 
 	{#if data.pages > 1}
-		<nav aria-label="Pagination" class="mt-16 flex items-center justify-center gap-2">
+		<nav aria-label="Pagination" class="mt-10 flex items-center justify-center gap-2">
 			{#each Array.from({ length: data.pages }, (_, i) => i + 1) as n (n)}
 				<a
 					href={href(data.category, n)}
 					aria-current={n === data.pageNo ? 'page' : undefined}
 					class={cx(
-						'grid size-11 place-items-center rounded-full font-mono text-sm',
+						'grid size-11 place-items-center rounded-full text-sm tabular-nums',
 						n === data.pageNo
 							? 'bg-ink-900 text-limestone-50'
 							: 'border border-ink-900/15 hover:border-ink-900'

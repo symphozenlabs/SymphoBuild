@@ -31,15 +31,13 @@ npm run dev          # http://localhost:3333
 
 The visual identity reads like an architecture journal crossed with a developer's drawing set:
 
-| Token                   | Use                                                            |
-| ----------------------- | -------------------------------------------------------------- |
-| **Ink** `#16181a`       | Primary text, dark sections                                    |
-| **Limestone** `#f4efe6` | Page background, with a subtle paper grain                     |
-| **Copper** `#bd6a45`    | The "redline" accent for actions, highlights and drawing lines |
-| **Sage** `#7b8766`      | Landscape, success states and quiet details                    |
-| **Newsreader**          | Display serif (optical sizing, italics for emphasis)           |
-| **Manrope**             | Body sans                                                      |
-| **IBM Plex Mono**       | Drawing-sheet labels (`SA—02 · Projects`), data and metadata   |
+| Token                | Use                                                                                |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| **Ink** `#16181a`    | Primary text, dark sections                                                        |
+| **White** `#ffffff`  | Page background; neutral greys (`limestone-200` and up) for fills and text on dark |
+| **Copper** `#bd6a45` | The "redline" accent for actions, highlights and drawing lines                     |
+| **Sage** `#7b8766`   | Landscape, success states and quiet details                                        |
+| **Albert Sans**      | Headings (medium weight), body, labels and data; true italics for emphasis         |
 
 Recurring motifs include sheet labels, corner registration ticks, dimension-line underlines, and blueprint grids.
 

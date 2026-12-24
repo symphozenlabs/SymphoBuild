@@ -160,7 +160,7 @@
 
 <!-- Hero: the whole picture beside the title, never cropped behind it -->
 <section class="on-dark bg-ink-900 text-limestone-50">
-	<div class="container-page pt-[calc(var(--spacing-header)+2rem)] pb-12 lg:pb-16">
+	<div class="container-page pt-[calc(var(--spacing-header)+1.5rem)] pb-8 lg:pb-12">
 		<Breadcrumbs dark items={[{ label: 'Projects', href: '/projects' }, { label: p.title }]} />
 		<div class="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
 			<div
@@ -179,15 +179,14 @@
 			<div class={cx('lg:order-1', compact ? 'lg:col-span-6' : 'lg:col-span-4')}>
 				<div class="flex flex-wrap items-center gap-3" use:reveal>
 					{#if p.status}<StatusBadge status={p.status} />{/if}
-					<span
-						class="rounded-pill border border-limestone-100/30 px-3 py-1.5 font-mono text-label uppercase"
+					<span class="rounded-pill border border-limestone-100/30 px-3 py-1.5 text-label uppercase"
 						>{TYPE_LABELS[p.propertyType]}</span
 					>
 				</div>
 				<SplitText
 					as="h1"
 					text={p.title}
-					class={cx('mt-6 font-light', compact ? 'text-display-xl' : 'text-display-lg')}
+					class={cx('mt-6 font-medium', compact ? 'text-display-xl' : 'text-display-lg')}
 				/>
 				{#if p.tagline}<p
 						class="mt-6 max-w-xl text-lede text-limestone-200"
@@ -203,7 +202,7 @@
 						<MapPin size={16} aria-hidden="true" />{place}
 					</p>
 				{/if}
-				{#if p.priceDisplay}<p class="mt-6 font-display text-display-sm">{p.priceDisplay}</p>{/if}
+				{#if p.priceDisplay}<p class="mt-4 font-display text-display-sm">{p.priceDisplay}</p>{/if}
 				<div class="mt-8 flex flex-wrap gap-3" use:reveal={{ delay: 260 }}>
 					<Button href="#enquire" size="lg"
 						>{forSale ? 'Enquire now' : 'Plan a similar project'}</Button
@@ -235,7 +234,7 @@
 					<div
 						class="border-limestone-100/12 py-5 pr-4 not-last:border-r max-sm:odd:pl-0 sm:px-5 sm:first:pl-0"
 					>
-						<dt class="font-mono text-label text-limestone-400 uppercase">{fact.label}</dt>
+						<dt class="text-label text-limestone-400 uppercase">{fact.label}</dt>
 						<dd class="mt-1 font-semibold">{fact.value}</dd>
 					</div>
 				{/each}
@@ -248,7 +247,7 @@
 
 <!-- Overview -->
 <section id="overview" class="container-page scroll-mt-28 py-section-sm">
-	<div class="grid gap-12 lg:grid-cols-12">
+	<div class="grid gap-8 lg:grid-cols-12">
 		<div class="lg:col-span-7">
 			<SectionHeading
 				eyebrow="Overview"
@@ -261,15 +260,11 @@
 		{#if p.highlights?.length}
 			<aside class="lg:col-span-4 lg:col-start-9" aria-labelledby="highlights-heading">
 				<div class="sheet-frame p-7">
-					<h3 id="highlights-heading" class="font-mono text-label text-copper-600 uppercase">
-						Highlights
-					</h3>
+					<h3 id="highlights-heading" class="text-label text-copper-600 uppercase">Highlights</h3>
 					<ol class="mt-5 flex flex-col gap-4">
 						{#each p.highlights as h, i (i)}
 							<li class="flex gap-4" use:reveal={{ delay: i * 70 }}>
-								<span class="font-mono text-label text-ink-500"
-									>{String(i + 1).padStart(2, '0')}</span
-								>
+								<span class="text-label text-ink-500">{String(i + 1).padStart(2, '0')}</span>
 								<span class="leading-snug">{h}</span>
 							</li>
 						{/each}
@@ -283,7 +278,7 @@
 {#if p.gallery?.length || video || tour}
 	<section id="gallery" class="container-page scroll-mt-28 py-section-sm">
 		<SectionHeading eyebrow="Gallery" number={sheet('gallery')} heading="A closer look" size="md" />
-		{#if p.gallery?.length}<div class="mt-10">
+		{#if p.gallery?.length}<div class="mt-8">
 				<ProjectGallery images={p.gallery} />
 			</div>{/if}
 		{#if video || tour}
@@ -316,7 +311,7 @@
 				size="md"
 			/>
 			<ul
-				class="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-md bg-limestone-100/12 md:grid-cols-4"
+				class="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-md bg-limestone-100/12 md:grid-cols-4"
 			>
 				{#each p.amenities as a, i (a._key)}
 					<li
@@ -344,7 +339,7 @@
 				: 'Plans, units & availability'}
 			size="md"
 		/>
-		<div class="mt-10">
+		<div class="mt-8">
 			<UnitPlans units={p.units} showInventory={data.showInventory} onenquire={enquireUnit} />
 		</div>
 	</section>
@@ -378,7 +373,7 @@
 									<dt class="font-semibold">{item.label}</dt>
 									<dd class="mt-1 text-ink-600">
 										{item.detail}{#if item.brand}<span
-												class="mt-1 block font-mono text-[0.68rem] tracking-wider text-ink-500 uppercase"
+												class="mt-1 block text-[0.68rem] tracking-wider text-ink-500 uppercase"
 												>{item.brand}</span
 											>{/if}
 									</dd>
@@ -400,11 +395,11 @@
 			heading="Approvals & registrations"
 			size="md"
 		/>
-		<div class="mt-10 grid gap-6 lg:grid-cols-12">
+		<div class="mt-8 grid gap-6 lg:grid-cols-12">
 			<div class="overflow-x-auto lg:col-span-8">
 				<table class="w-full min-w-[30rem] text-left">
 					<thead>
-						<tr class="border-b border-ink-900/20 font-mono text-label text-ink-500 uppercase">
+						<tr class="border-b border-ink-900/20 text-label text-ink-500 uppercase">
 							<th scope="col" class="py-3 pr-4 font-normal">Approval</th>
 							<th scope="col" class="py-3 pr-4 font-normal">Reference</th>
 							<th scope="col" class="py-3 font-normal">Status</th>
@@ -414,7 +409,7 @@
 						{#each p.approvals ?? [] as ap (ap._key)}
 							<tr class="border-b border-ink-900/10">
 								<th scope="row" class="py-4 pr-4 font-semibold">{ap.authority}</th>
-								<td class="py-4 pr-4 font-mono text-sm text-ink-600">{ap.reference ?? '—'}</td>
+								<td class="py-4 pr-4 text-sm text-ink-600 tabular-nums">{ap.reference ?? '—'}</td>
 								<td class="py-4">
 									<span
 										class={cx(
@@ -445,8 +440,8 @@
 			>
 				{#if p.rera?.number}
 					<div>
-						<p class="font-mono text-label text-ink-500 uppercase">RERA registration</p>
-						<p class="mt-1 font-mono font-semibold break-all">{p.rera.number}</p>
+						<p class="text-label text-ink-500 uppercase">RERA registration</p>
+						<p class="mt-1 font-semibold break-all tabular-nums">{p.rera.number}</p>
 						{#if p.rera.website}
 							<a
 								href={p.rera.website}
@@ -465,8 +460,8 @@
 				{/if}
 				{#if p.dtcpNumber}
 					<div>
-						<p class="font-mono text-label text-ink-500 uppercase">DTCP approval</p>
-						<p class="mt-1 font-mono font-semibold">{p.dtcpNumber}</p>
+						<p class="text-label text-ink-500 uppercase">DTCP approval</p>
+						<p class="mt-1 font-semibold tabular-nums">{p.dtcpNumber}</p>
 					</div>
 				{/if}
 				<p class="text-xs leading-relaxed text-ink-500">
@@ -486,7 +481,7 @@
 			heading="Where you'll live"
 			size="md"
 		/>
-		<div class="mt-10 grid gap-8 lg:grid-cols-12">
+		<div class="mt-8 grid gap-8 lg:grid-cols-12">
 			{#if mapSrc}
 				<div class="lg:col-span-8">
 					<EmbedFacade
@@ -505,11 +500,11 @@
 						{p.location.address}
 					</address>{/if}
 				{#if p.connectivity?.length}
-					<h3 class="mt-8 font-mono text-label text-ink-500 uppercase">Nearby</h3>
+					<h3 class="mt-8 text-label text-ink-500 uppercase">Nearby</h3>
 					<ul class="mt-3 divide-y divide-ink-900/10 border-y border-ink-900/10">
 						{#each p.connectivity as c (c._key)}
 							<li class="flex items-center justify-between gap-4 py-3">
-								<span>{c.place}</span><span class="font-mono text-sm text-copper-600"
+								<span>{c.place}</span><span class="text-sm text-copper-600 tabular-nums"
 									>{c.distance}</span
 								>
 							</li>
@@ -522,7 +517,7 @@
 {/if}
 
 {#if p.updates?.length}
-	<section id="progress" class="scroll-mt-28 bg-limestone-200/60 py-section-sm">
+	<section id="progress" class="scroll-mt-28 py-section-sm">
 		<div class="container-page">
 			<SectionHeading
 				eyebrow="Construction progress"
@@ -530,7 +525,7 @@
 				heading="From site to finish"
 				size="md"
 			/>
-			<div class="mt-12"><ProgressTimeline updates={p.updates} /></div>
+			<div class="mt-8"><ProgressTimeline updates={p.updates} /></div>
 		</div>
 	</section>
 {/if}
@@ -550,7 +545,7 @@
 {/if}
 
 <section id="enquire" class="scroll-mt-28 py-section-sm">
-	<div class="container-page grid gap-12 lg:grid-cols-12">
+	<div class="container-page grid gap-8 lg:grid-cols-12">
 		<div class="lg:col-span-4">
 			<div class="lg:sticky lg:top-36">
 				<SectionHeading
@@ -603,7 +598,7 @@
 			heading="Related projects"
 			size="md"
 		/>
-		<div class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
 			{#each p.relatedProjects as rp (rp._id)}<ProjectCard project={rp} />{/each}
 		</div>
 	</section>

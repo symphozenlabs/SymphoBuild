@@ -102,7 +102,7 @@
 {#if phase !== 'hidden'}
 	<section
 		bind:this={root}
-		class="grid gap-12 border-b border-limestone-100/12 pt-section-sm pb-16 lg:grid-cols-12 lg:gap-10"
+		class="grid gap-8 border-b border-limestone-100/12 pt-section-sm pb-10 lg:grid-cols-12 lg:gap-10"
 		aria-labelledby="journal-heading"
 	>
 		<header class="flex flex-col self-start lg:sticky lg:top-28 lg:col-span-4">
@@ -111,7 +111,7 @@
 			</p>
 			<h2
 				id="journal-heading"
-				class="mt-6 max-w-[16ch] font-display text-display-md text-limestone-50"
+				class="mt-4 max-w-[16ch] font-display text-display-md text-limestone-50"
 				use:reveal
 			>
 				{heading || 'Follow the build, frame by frame'}
@@ -122,7 +122,7 @@
 
 			<!-- Drawing-sheet title block -->
 			<dl
-				class="title-block mt-8 grid grid-cols-2 border border-limestone-100/20 font-mono text-label uppercase"
+				class="title-block mt-8 grid grid-cols-2 border border-limestone-100/20 text-label uppercase"
 				use:reveal={{ delay: 160 }}
 			>
 				<div class="col-span-2 flex items-center gap-3 border-b border-limestone-100/20 p-3">
@@ -240,12 +240,12 @@
 								<span class="mark right-1.5 bottom-1.5 border-r border-b" aria-hidden="true"></span>
 
 								<span
-									class="absolute top-3 left-3.5 font-mono text-[0.6rem] tracking-[0.14em] text-limestone-50/85 [text-shadow:0_1px_6px_rgb(0_0_0/0.6)]"
+									class="absolute top-3 left-3.5 text-[0.6rem] tracking-[0.14em] text-limestone-50/85 [text-shadow:0_1px_6px_rgb(0_0_0/0.6)]"
 									aria-hidden="true">IG—{String(i + 1).padStart(2, '0')}</span
 								>
 								{#if post.kind !== 'image'}
 									<span
-										class="absolute top-2.5 right-3 inline-flex items-center gap-1 rounded-xs bg-ink-950/70 px-1.5 py-1 font-mono text-[0.6rem] tracking-[0.14em] text-limestone-50 uppercase"
+										class="absolute top-2.5 right-3 inline-flex items-center gap-1 rounded-xs bg-ink-950/70 px-1.5 py-1 text-[0.6rem] tracking-[0.14em] text-limestone-50 uppercase"
 										aria-hidden="true"
 									>
 										{#if post.kind === 'video'}<Play size={10} />{:else}<Layers size={10} />{/if}
@@ -260,7 +260,7 @@
 									)}
 									aria-hidden="true"
 								>
-									<span class="font-mono text-[0.6rem] tracking-[0.14em] text-copper-300"
+									<span class="text-[0.6rem] tracking-[0.14em] text-copper-300"
 										>{sheetDate(post.timestamp)}</span
 									>
 									{#if words}
@@ -302,7 +302,7 @@
 							<span class="sr-only">(opens in a new tab)</span>
 						</a>
 					{/if}
-					<span class="ml-auto font-mono text-label text-limestone-400 uppercase">
+					<span class="ml-auto text-label text-limestone-400 uppercase">
 						{posts.length} frames{profile?.posts ? ` of ${compact.format(profile.posts)}` : ''}
 					</span>
 				</div>
@@ -337,7 +337,7 @@
 		position: absolute;
 		width: 0.75rem;
 		height: 0.75rem;
-		border-color: rgb(244 239 230 / 0.55);
+		border-color: rgb(255 255 255 / 0.55);
 		transition:
 			border-color 0.4s,
 			transform 0.5s var(--ease-out-expo);
@@ -369,12 +369,12 @@
 	}
 
 	.frame-skeleton {
-		border: 1px solid rgb(244 239 230 / 0.1);
+		border: 1px solid rgb(255 255 255 / 0.1);
 		border-radius: var(--radius-xs);
 		background: linear-gradient(
 				110deg,
 				transparent 30%,
-				rgb(244 239 230 / 0.06) 50%,
+				rgb(255 255 255 / 0.06) 50%,
 				transparent 70%
 			)
 			0 0 / 250% 100%;

@@ -19,7 +19,7 @@
 </script>
 
 <section class="py-section" aria-labelledby="testimonials-heading" aria-roledescription="carousel">
-	<div class="container-page grid gap-12 lg:grid-cols-12">
+	<div class="container-page grid gap-8 lg:grid-cols-12">
 		<div class="lg:col-span-4">
 			<SectionHeading
 				id="testimonials-heading"
@@ -28,7 +28,7 @@
 				{heading}
 				size="md"
 			/>
-			<div class="mt-10 flex items-center gap-3">
+			<div class="mt-8 flex items-center gap-3">
 				<button
 					type="button"
 					class="nav-btn"
@@ -45,7 +45,7 @@
 				>
 					<ArrowRight size={18} aria-hidden="true" />
 				</button>
-				<p class="ml-3 font-mono text-label text-ink-500" aria-live="polite" aria-atomic="true">
+				<p class="ml-3 text-label text-ink-500" aria-live="polite" aria-atomic="true">
 					{String(current + 1).padStart(2, '0')} / {String(testimonials.length).padStart(2, '0')}
 				</p>
 			</div>
@@ -53,7 +53,7 @@
 
 		<div class="relative lg:col-span-8">
 			<svg
-				class="absolute -top-6 -left-2 h-20 w-20 text-copper-500/25"
+				class="absolute -top-5 -left-2 h-16 w-16 text-copper-500/25"
 				viewBox="0 0 24 24"
 				aria-hidden="true"
 			>
@@ -76,17 +76,17 @@
 						data-active={i === current || undefined}
 					>
 						<blockquote
-							class="font-display text-[clamp(1.6rem,1.1rem+2.1vw,3rem)] leading-[1.18] font-light tracking-[-0.015em] text-balance"
+							class="font-display text-[clamp(1.45rem,1.05rem+1.7vw,2.5rem)] leading-[1.25] font-medium tracking-[-0.015em] text-balance"
 						>
 							“{t.quote}”
 						</blockquote>
-						<figcaption class="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1">
+						<figcaption class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1">
 							<span class="font-semibold">{t.name}</span>
 							{#if t.context}<span class="text-ink-500">{t.context}</span>{/if}
 							{#if t.project}
 								<a
 									href="/projects/{t.project.slug}"
-									class="link-dim font-mono text-label text-copper-600 uppercase"
+									class="link-dim text-label text-copper-600 uppercase"
 									tabindex={i === current ? 0 : -1}
 								>
 									{t.project.title}
@@ -96,7 +96,7 @@
 					</figure>
 				{/each}
 			</div>
-			<div class="mt-10 flex gap-2" role="group" aria-label="Choose testimonial">
+			<div class="mt-6 flex gap-2" role="group" aria-label="Choose testimonial">
 				{#each testimonials as t, i (t._id)}
 					<button
 						type="button"

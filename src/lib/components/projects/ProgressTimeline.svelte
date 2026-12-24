@@ -10,11 +10,13 @@
 	const latest = $derived(measured?.progress ?? 0);
 </script>
 
-<div class="grid gap-12 lg:grid-cols-12">
+<div class="grid gap-8 lg:grid-cols-12">
 	{#if measured}<div class="lg:col-span-4">
 			<div class="lg:sticky lg:top-40">
-				<p class="font-mono text-label text-ink-500 uppercase">Overall progress</p>
-				<p class="mt-2 font-display text-[clamp(4rem,3rem+4vw,7rem)] leading-none font-light">
+				<p class="text-label text-ink-500 uppercase">Overall progress</p>
+				<p
+					class="mt-2 font-display text-[clamp(3.4rem,2.6rem+3.4vw,6rem)] leading-none font-medium"
+				>
 					{latest}<span class="text-copper-600">%</span>
 				</p>
 				<div
@@ -38,7 +40,7 @@
 		class="relative border-l border-ink-900/15 pl-8 {measured ? 'lg:col-span-8' : 'lg:col-span-12'}"
 	>
 		{#each updates as u, i (u._id)}
-			<li class="relative pb-12 last:pb-0" use:reveal={{ delay: i * 80 }}>
+			<li class="relative pb-8 last:pb-0" use:reveal={{ delay: i * 80 }}>
 				<span
 					class="absolute top-1.5 -left-[2.4rem] size-3 rounded-full border-2 border-limestone-100 {i ===
 					0
@@ -46,7 +48,7 @@
 						: 'bg-ink-400'}"
 					aria-hidden="true"
 				></span>
-				<p class="flex flex-wrap gap-x-4 font-mono text-label text-ink-500 uppercase">
+				<p class="flex flex-wrap gap-x-4 text-label text-ink-500 uppercase">
 					<time datetime={u.date}>{formatDate(u.date)}</time>
 					{#if u.progress != null}<span class="text-copper-600">{u.progress}% complete</span>{/if}
 				</p>

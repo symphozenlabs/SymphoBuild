@@ -32,11 +32,11 @@
 				fallbackUrl={instagramUrl}
 			/>
 		{/if}
-		<div class="grid gap-14 border-b border-limestone-100/12 pt-section-sm pb-16 lg:grid-cols-12">
+		<div class="grid gap-10 border-b border-limestone-100/12 pt-section-sm pb-10 lg:grid-cols-12">
 			<div class="lg:col-span-5">
 				<Logo name={settings.siteName} layout="stacked" class="w-40 text-limestone-50 sm:w-44" />
 				{#if footer?.statement}
-					<p class="mt-10 max-w-[26ch] font-display text-display-md text-limestone-50" use:reveal>
+					<p class="mt-8 max-w-[26ch] font-display text-display-md text-limestone-50" use:reveal>
 						{footer.statement}
 					</p>
 				{/if}
@@ -67,7 +67,7 @@
 			>
 				{#each footer?.columns ?? [] as col (col._key)}
 					<div>
-						<h2 class="font-mono text-label text-limestone-400 uppercase">{col.title}</h2>
+						<h2 class="text-label text-limestone-400 uppercase">{col.title}</h2>
 						<ul class="mt-5 flex flex-col gap-3">
 							{#each col.links as link (link._key)}
 								<li><a href={link.href} class="link-dim text-limestone-100">{link.label}</a></li>
@@ -76,7 +76,7 @@
 					</div>
 				{/each}
 				<div class="col-span-2 sm:col-span-1">
-					<h2 class="font-mono text-label text-limestone-400 uppercase">Visit</h2>
+					<h2 class="text-label text-limestone-400 uppercase">Visit</h2>
 					<address class="mt-5 leading-relaxed text-limestone-100 not-italic">
 						{#if a?.line1}{a.line1}<br />{/if}
 						{#if a?.line2}{a.line2}<br />{/if}

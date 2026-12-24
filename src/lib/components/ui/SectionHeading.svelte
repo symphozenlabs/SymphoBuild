@@ -33,7 +33,7 @@
 </script>
 
 <header
-	class={cx('flex flex-col gap-6', align === 'center' && 'items-center text-center', className)}
+	class={cx('flex flex-col gap-4', align === 'center' && 'items-center text-center', className)}
 >
 	{#if eyebrow || number}
 		<p class="sheet-label" use:reveal>
@@ -42,12 +42,12 @@
 		</p>
 	{/if}
 	{#if heading}
-		<SplitText text={heading} {as} {id} class={cx('max-w-[18ch] font-normal', sizes[size])} />
+		<SplitText text={heading} {as} {id} class={cx('max-w-[26ch]', sizes[size])} />
 	{/if}
 	{#if intro}
 		<p
 			class={cx(
-				'max-w-[58ch] text-lede text-ink-600 [.on-dark_&]:text-limestone-300',
+				'max-w-[68ch] text-lede text-ink-600 [.on-dark_&]:text-limestone-300',
 				align === 'center' && 'mx-auto'
 			)}
 			use:reveal={{ delay: 120 }}

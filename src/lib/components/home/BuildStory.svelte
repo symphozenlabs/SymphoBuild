@@ -70,6 +70,19 @@
 	 *  stage is never blank while a still downloads. */
 	let stillLoaded = $state(false);
 	const stillCovers = $derived(showStill && stillLoaded);
+	/** Desktop: the "Our process" heading is over the villa, so the picture behind it dims. */
+	let dimmed = $state(false);
+
+	// Every media mode needs this, so it stays apart from the film's own setup below. The bottom of
+	// the screen is left out: the gradient there already carries the copy as it scrolls in.
+	onMount(() => {
+		if (!introEl) return;
+		const io = new IntersectionObserver(([entry]) => (dimmed = entry.isIntersecting), {
+			rootMargin: '-20% 0px -15% 0px'
+		});
+		io.observe(introEl);
+		return () => io.disconnect();
+	});
 
 	onMount(() => {
 		if (!section || !heroEl || mode !== 'scene') return;
@@ -287,6 +300,13 @@
 					{/key}
 				{/if}
 			{/if}
+			<!-- Desktop: one even tint while the "Our process" heading crosses the villa. -->
+			<div
+				class={cx(
+					'absolute inset-0 hidden bg-ink-900/65 transition-opacity duration-700 wide:block',
+					!dimmed && 'opacity-0'
+				)}
+			></div>
 			<!-- legibility gradients: under the copy along the bottom (the lawn on desktop, where the
 			     step captions dock) and under the header, leaving the villa in the middle untouched -->
 			<div
@@ -298,7 +318,7 @@
 
 			<!-- HUD: drawing-sheet title block -->
 			<div
-				class="absolute top-[calc(var(--spacing-header)+1.25rem)] right-gutter hidden text-right font-mono text-label text-limestone-300 uppercase md:block"
+				class="absolute top-[calc(var(--spacing-header)+1.25rem)] right-gutter hidden text-right text-label text-limestone-300 uppercase md:block"
 			>
 				<p>Drawing SA—01 · Scale 1:500</p>
 				{#if hero?.coordinatesLabel}<p class="mt-1 text-limestone-400">
@@ -308,7 +328,7 @@
 
 			{#if waiting && !stillMode && mode === 'scene'}
 				<p
-					class="film-loading absolute top-[calc(var(--spacing-header)+1.25rem)] left-gutter inline-flex items-center gap-2 rounded-pill bg-ink-900/80 px-3 py-1.5 font-mono text-label text-limestone-200 uppercase"
+					class="film-loading absolute top-[calc(var(--spacing-header)+1.25rem)] left-gutter inline-flex items-center gap-2 rounded-pill bg-ink-900/80 px-3 py-1.5 text-label text-limestone-200 uppercase"
 				>
 					<span class="size-1.5 animate-pulse rounded-full bg-copper-400"></span>
 					Loading the film
@@ -321,7 +341,7 @@
 			{#if steps.length}
 				<div
 					class={cx(
-						'absolute top-[calc(var(--spacing-header)+1.25rem)] left-1/2 hidden -translate-x-1/2 items-center gap-4 rounded-pill bg-ink-900/65 py-2.5 pr-5 pl-4 font-mono text-label uppercase transition-opacity duration-700 wide:flex',
+						'absolute top-[calc(var(--spacing-header)+1.25rem)] left-1/2 hidden -translate-x-1/2 items-center gap-4 rounded-pill bg-ink-900/65 py-2.5 pr-5 pl-4 text-label uppercase transition-opacity duration-700 wide:flex',
 						active < 0 && 'opacity-0'
 					)}
 				>
@@ -372,7 +392,7 @@
 				<SplitText
 					as="h1"
 					text={hero?.headline ?? 'Spacecraft Associates'}
-					class="text-[length:min(var(--text-display-2xl),9svh)] leading-[0.92] font-light tracking-[-0.04em] text-balance wide:text-[length:min(var(--text-display-xl),7.5svh)] [&_.split-word:nth-last-child(-n+2)]:italic"
+					class="text-[length:min(var(--text-display-2xl),9svh)] leading-[0.92] font-medium tracking-[-0.04em] text-balance wide:text-[length:min(var(--text-display-xl),7.5svh)] [&_.split-word:nth-last-child(-n+2)]:italic"
 				/>
 				{#if hero?.intro}
 					<p
@@ -394,7 +414,7 @@
 				<a
 					bind:this={cueEl}
 					href="#process"
-					class="mt-[clamp(1.25rem,6svh,4rem)] inline-flex items-center gap-3 self-start font-mono text-label text-limestone-300 uppercase wide:mt-[clamp(1rem,3svh,2rem)] wide:self-center [@media(max-height:640px)]:hidden"
+					class="mt-[clamp(1.25rem,6svh,4rem)] inline-flex items-center gap-3 self-start text-label text-limestone-300 uppercase wide:mt-[clamp(1rem,3svh,2rem)] wide:self-center [@media(max-height:640px)]:hidden"
 				>
 					<span
 						class="relative grid size-10 place-items-center overflow-hidden rounded-full border border-limestone-100/30"
@@ -409,17 +429,20 @@
 		<!-- Process timeline -->
 		{#if steps.length}
 			<div id="process" class="container-page pt-section-sm pb-[30svh]">
-				<!-- Desktop: centred over the wireframe villa, on a soft dark halo so it reads over the
-				     white lines. -->
+				<!-- Desktop: centred over the wireframe villa, which dims evenly behind it
+				     (without scripts nothing can dim it, so the copy carries its own tint). -->
 				<div
-					class="max-w-xl wide:mx-auto wide:max-w-4xl wide:bg-[radial-gradient(closest-side,--alpha(var(--color-ink-900)/75%),transparent)] wide:px-20 wide:py-14 wide:text-center"
+					class="max-w-xl wide:mx-auto wide:max-w-4xl wide:px-20 wide:py-14 wide:text-center wide:noscript:bg-ink-900/65"
 					bind:this={introEl}
 				>
-					<p class="sheet-label" use:reveal>Our process</p>
+					<p class="sheet-label wide:text-limestone-100" use:reveal>Our process</p>
 					{#if process?.heading}
-						<SplitText text={process.heading} class="mt-6 text-display-lg font-light" />
+						<SplitText text={process.heading} class="mt-6 text-display-lg font-medium" />
 					{/if}
-					{#if process?.intro}<p class="mt-6 text-lede text-limestone-300" use:reveal>
+					{#if process?.intro}<p
+							class="mt-6 text-lede text-limestone-300 wide:text-limestone-100"
+							use:reveal
+						>
 							{process.intro}
 						</p>{/if}
 				</div>
@@ -447,7 +470,7 @@
 								)}
 							>
 								<div>
-									<div class="flex items-center justify-between font-mono text-label uppercase">
+									<div class="flex items-center justify-between text-label uppercase">
 										<span class="text-copper-300"
 											>Stage {String(i + 1).padStart(2, '0')} / {String(steps.length).padStart(
 												2,
@@ -457,7 +480,7 @@
 										{#if step.duration}<span class="text-limestone-400">{step.duration}</span>{/if}
 									</div>
 									<h3
-										class="mt-4 font-display text-[1.65rem] leading-tight font-light sm:text-display-md lg:mt-6 wide:mt-3 wide:text-display-sm"
+										class="mt-4 font-display text-[1.65rem] leading-tight font-medium sm:text-display-md lg:mt-6 wide:mt-3 wide:text-display-sm"
 									>
 										{step.title}
 									</h3>

@@ -63,7 +63,7 @@
 					>
 						<span class="min-w-0">
 							{#if photo.label}<span
-									class="block font-mono text-[0.65rem] tracking-widest text-copper-300 uppercase"
+									class="block text-[0.65rem] tracking-widest text-copper-300 uppercase"
 									>{photo.label}</span
 								>{/if}
 							{#if photo.title}<span class="mt-1 block leading-snug font-medium">{photo.title}</span

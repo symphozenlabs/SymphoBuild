@@ -42,7 +42,7 @@
 		{#snippet aside()}
 			{#if g.checklist?.length}
 				<div class="rounded-md bg-ink-900 p-6 text-limestone-50">
-					<p class="flex items-center gap-2 font-mono text-label text-copper-300 uppercase">
+					<p class="flex items-center gap-2 text-label text-copper-300 uppercase">
 						<Icon name={g.icon} size={16} /> Checklist
 					</p>
 					<ul class="mt-4 flex flex-col gap-3 text-sm">
@@ -57,8 +57,8 @@
 		{/snippet}
 		{#snippet after()}
 			{#if g.others?.length}
-				<nav aria-label="More guides" class="mt-16 border-t border-ink-900/12 pt-10">
-					<p class="font-mono text-label text-ink-500 uppercase">More guides</p>
+				<nav aria-label="More guides" class="mt-10 border-t border-ink-900/12 pt-10">
+					<p class="text-label text-ink-500 uppercase">More guides</p>
 					<ul class="mt-4 grid gap-2 sm:grid-cols-2">
 						{#each g.others as o (o._id)}
 							<li>

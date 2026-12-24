@@ -45,11 +45,11 @@
 />
 
 {#key post._id}
-	<header class="container-page pt-[calc(var(--spacing-header)+3rem)] pb-12">
+	<header class="container-page pt-[calc(var(--spacing-header)+1.75rem)] pb-8">
 		<Breadcrumbs items={[{ label: 'Insights', href: '/insights' }, { label: post.title }]} />
-		<div class="mt-12 max-w-4xl">
+		<div class="mt-8 max-w-4xl">
 			<p
-				class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-label text-ink-500 uppercase"
+				class="flex flex-wrap items-center gap-x-4 gap-y-2 text-label text-ink-500 uppercase"
 				use:reveal
 			>
 				{#each post.categories ?? [] as c (c._id)}<a
@@ -59,7 +59,7 @@
 				<time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
 				{#if post.readMinutes}<span>{post.readMinutes} min read</span>{/if}
 			</p>
-			<SplitText as="h1" text={post.title} class="mt-6 text-display-xl font-light" />
+			<SplitText as="h1" text={post.title} class="mt-4 text-display-xl font-medium" />
 			{#if post.excerpt}<p
 					class="mt-8 max-w-2xl text-lede text-ink-600"
 					use:reveal={{ delay: 200 }}
@@ -67,7 +67,7 @@
 					{post.excerpt}
 				</p>{/if}
 			{#if post.author}
-				<div class="mt-10 flex items-center gap-4" use:reveal={{ delay: 260 }}>
+				<div class="mt-8 flex items-center gap-4" use:reveal={{ delay: 260 }}>
 					{#if post.author.photo}<Img
 							image={post.author.photo}
 							aspect={1}
@@ -82,7 +82,7 @@
 			{/if}
 		</div>
 	</header>
-	<div class="container-page pb-16">
+	<div class="container-page pb-10">
 		<div class="overflow-hidden rounded-lg" use:reveal={{ mode: 'mask' }}>
 			<Img
 				image={post.coverImage}
@@ -97,7 +97,7 @@
 	<ArticleLayout body={post.body} title={post.title} />
 
 	{#if more.length}
-		<section class="bg-limestone-200/60 py-section-sm" aria-labelledby="more-heading">
+		<section class="py-section-sm" aria-labelledby="more-heading">
 			<div class="container-page">
 				<SectionHeading
 					id="more-heading"
@@ -105,7 +105,7 @@
 					heading={post.related?.length ? 'Related articles' : 'Latest articles'}
 					size="md"
 				/>
-				<ul class="mt-12 grid gap-10 md:grid-cols-3">
+				<ul class="mt-8 grid gap-10 md:grid-cols-3">
 					{#each more as p (p._id)}<li><PostCard post={p} /></li>{/each}
 				</ul>
 			</div>

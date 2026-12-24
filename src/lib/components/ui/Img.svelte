@@ -57,9 +57,7 @@
 		/>
 	{:else}
 		<div class="blueprint-grid absolute inset-0 bg-ink-800" aria-hidden="true">
-			<span
-				class="absolute inset-x-0 bottom-3 text-center font-mono text-label text-limestone-300 uppercase"
-			>
+			<span class="absolute inset-x-0 bottom-3 text-center text-label text-limestone-300 uppercase">
 				Image to be added
 			</span>
 		</div>

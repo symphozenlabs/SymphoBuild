@@ -33,15 +33,15 @@
 					<div class="overflow-hidden">
 						<Img
 							image={s.heroImage}
-							aspect={i === 0 ? 4 / 3 : 3 / 2}
+							aspect={i === 0 ? 16 / 10 : 3 / 2}
 							sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
-							class={i === 0 ? 'aspect-[4/3] h-full' : 'aspect-[3/2]'}
+							class={i === 0 ? 'aspect-[16/10] h-full' : 'aspect-[3/2]'}
 							imgClass="transition-transform duration-[1400ms] ease-out-expo group-hover:scale-105"
 						/>
 					</div>
-					<div class="flex flex-col p-7 sm:p-9">
+					<div class="flex flex-col p-7 sm:p-8">
 						<div class="flex items-center justify-between">
-							<span class="font-mono text-label text-ink-500"
+							<span class="text-label text-ink-500"
 								>{String(i + 1).padStart(2, '0')} / {String(data.services.length).padStart(
 									2,
 									'0'
@@ -50,7 +50,7 @@
 							<span class="text-copper-600"><Icon name={s.icon} size={28} strokeWidth={1.3} /></span
 							>
 						</div>
-						<h2 class="mt-8 font-display text-display-md font-light">
+						<h2 class="mt-6 font-display text-display-md font-medium">
 							<a href="/services/{s.slug}" class="after:absolute after:inset-0 after:content-['']"
 								>{s.title}</a
 							>

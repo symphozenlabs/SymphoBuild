@@ -45,7 +45,7 @@
 	};
 	const variants = {
 		primary:
-			'bg-copper-600 text-limestone-50 shadow-glow [--fill:var(--color-ink-900)] hover:text-limestone-50',
+			'bg-copper-600 text-limestone-50 [--fill:var(--color-ink-900)] hover:text-limestone-50',
 		secondary:
 			'border border-ink-900/25 bg-transparent text-ink-900 [--fill:var(--color-ink-900)] hover:border-ink-900 hover:text-limestone-50',
 		ghost: 'px-0! text-ink-900 [--fill:transparent] hover:text-copper-600',

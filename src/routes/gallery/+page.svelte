@@ -71,11 +71,11 @@
 						: 'border-ink-900/15 hover:border-ink-900/40'
 				)}
 			>
-				{c.label}<span class="font-mono text-[0.68rem] opacity-60">{c.count}</span>
+				{c.label}<span class="text-[0.68rem] tabular-nums opacity-60">{c.count}</span>
 			</a>
 		{/each}
 	</nav>
-	<p id="gallery-count" class="mt-6 font-mono text-label text-ink-500 uppercase" aria-live="polite">
+	<p id="gallery-count" class="mt-6 text-label text-ink-500 uppercase" aria-live="polite">
 		{visible.length} pictures
 	</p>
 

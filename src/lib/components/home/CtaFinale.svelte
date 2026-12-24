@@ -25,7 +25,7 @@
 {#if cta?.heading}
 	<section class="container-page pb-section" aria-labelledby="cta-heading">
 		<div
-			class="on-dark relative isolate overflow-hidden rounded-xl bg-ink-900 px-6 py-20 text-limestone-50 sm:px-12 lg:px-20 lg:py-28"
+			class="on-dark relative isolate overflow-hidden rounded-xl bg-ink-900 px-6 py-14 text-limestone-50 sm:px-12 lg:px-16 lg:py-20"
 		>
 			<div class="blueprint-grid absolute inset-0 -z-10" aria-hidden="true"></div>
 			<div
@@ -36,14 +36,14 @@
 			</div>
 			<div class="max-w-3xl">
 				{#if cta.eyebrow}<p class="sheet-label" use:reveal>{cta.eyebrow}</p>{/if}
-				<SplitText id="cta-heading" text={cta.heading} class="mt-6 text-display-xl font-light" />
+				<SplitText id="cta-heading" text={cta.heading} class="mt-4 text-display-xl font-medium" />
 				{#if cta.text}<p
-						class="mt-8 max-w-xl text-lede text-limestone-300"
+						class="mt-5 max-w-xl text-lede text-limestone-300"
 						use:reveal={{ delay: 150 }}
 					>
 						{cta.text}
 					</p>{/if}
-				<div class="mt-10 flex flex-wrap gap-3" use:reveal={{ delay: 250 }}>
+				<div class="mt-8 flex flex-wrap gap-3" use:reveal={{ delay: 250 }}>
 					<CtaButton cta={cta.primaryCta} size="lg" variant="primary" {context} />
 					<CtaButton cta={cta.secondaryCta} size="lg" variant="outline-light" {context} />
 				</div>

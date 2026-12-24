@@ -21,7 +21,7 @@
 </script>
 
 <nav aria-label="Breadcrumb" class={dark ? 'text-limestone-300' : 'text-ink-500'}>
-	<ol class="flex flex-wrap items-center gap-2 font-mono text-label uppercase">
+	<ol class="flex flex-wrap items-center gap-2 text-label uppercase">
 		{#each all as crumb, i (i)}
 			<li class="flex items-center gap-2">
 				{#if crumb.href && i < all.length - 1}

@@ -41,9 +41,9 @@
 			class={cx('group border-b', dark ? 'border-limestone-100/15' : 'border-ink-900/12')}
 		>
 			<summary
-				class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden"
+				class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden"
 			>
-				<span class="font-display text-display-sm leading-snug font-normal">{item.title}</span>
+				<span class="font-display text-display-sm leading-snug">{item.title}</span>
 				<span
 					class={cx(
 						'mt-1 grid size-9 shrink-0 place-items-center rounded-full border transition-[transform,background-color,color] duration-500 ease-out-expo group-open:rotate-45',
@@ -56,7 +56,7 @@
 					<Plus size={16} />
 				</span>
 			</summary>
-			<div class="pr-4 pb-8 sm:pr-16">
+			<div class="pr-4 pb-6 sm:pr-16">
 				{@render content(i)}
 			</div>
 		</details>

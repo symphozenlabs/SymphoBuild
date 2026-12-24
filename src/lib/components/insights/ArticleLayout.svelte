@@ -74,7 +74,7 @@
 </div>
 
 <div
-	class="container-page grid gap-12 pb-section lg:grid-cols-12"
+	class="container-page grid gap-8 pb-section lg:grid-cols-12"
 	use:scrollProgress={{ mode: 'pin', onProgress: (p) => (progress = p) }}
 >
 	<aside class="lg:col-span-3">
@@ -82,7 +82,7 @@
 			{#if toc.length > 2}
 				<details class="group rounded-md border border-ink-900/12 p-4 lg:border-0 lg:p-0" open>
 					<summary
-						class="cursor-pointer list-none font-mono text-label text-ink-500 uppercase [&::-webkit-details-marker]:hidden"
+						class="cursor-pointer list-none text-label text-ink-500 uppercase [&::-webkit-details-marker]:hidden"
 					>
 						Contents <span class="text-copper-600 lg:hidden" aria-hidden="true">+</span>
 					</summary>
@@ -107,7 +107,7 @@
 				</details>
 			{/if}
 			<div>
-				<p class="font-mono text-label text-ink-500 uppercase">Share</p>
+				<p class="text-label text-ink-500 uppercase">Share</p>
 				<ul class="mt-3 flex flex-wrap gap-2">
 					{#each share as s (s.label)}
 						<li>

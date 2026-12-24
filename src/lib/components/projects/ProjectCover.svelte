@@ -51,7 +51,7 @@
 
 	{#if project.mediaKind}
 		<span
-			class="pointer-events-none absolute bottom-3 left-3 rounded-pill bg-ink-900/70 px-3 py-1.5 font-mono text-[0.65rem] tracking-wider text-limestone-50 uppercase backdrop-blur-sm sm:bottom-4 sm:left-4"
+			class="pointer-events-none absolute bottom-3 left-3 rounded-pill bg-ink-900/70 px-3 py-1.5 text-[0.65rem] tracking-wider text-limestone-50 uppercase backdrop-blur-sm sm:bottom-4 sm:left-4"
 			>{MEDIA_LABELS[project.mediaKind]}</span
 		>
 	{/if}

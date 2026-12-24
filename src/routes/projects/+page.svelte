@@ -84,7 +84,7 @@
 							class="sr-only"
 						/>
 						{opt.label}
-						<span class="font-mono text-[0.68rem] opacity-60">{opt.count}</span>
+						<span class="text-[0.68rem] tabular-nums opacity-60">{opt.count}</span>
 					</label>
 				{/each}
 			</div>
@@ -126,10 +126,10 @@
 		</div>
 	</form>
 
-	<div class="mt-10 flex items-center justify-between gap-4">
+	<div class="mt-8 flex items-center justify-between gap-4">
 		<h2
 			id="results-heading"
-			class="flex items-center gap-3 font-mono text-label text-ink-500 uppercase"
+			class="flex items-center gap-3 text-label text-ink-500 uppercase"
 			aria-live="polite"
 		>
 			<SlidersHorizontal size={14} aria-hidden="true" />
@@ -142,7 +142,7 @@
 		aria-busy={loading}
 	>
 		{#if data.projects.length}
-			<ul class="grid gap-x-8 gap-y-16 md:grid-cols-2">
+			<ul class="grid gap-x-8 gap-y-10 md:grid-cols-2">
 				{#each data.projects as project, i (project._id)}
 					<li
 						animate:flip={{ duration: dur(600) }}

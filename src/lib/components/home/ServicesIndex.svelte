@@ -57,7 +57,7 @@
 		<SectionHeading id="services-heading" number="SA—04" eyebrow="Services" {heading} {intro} />
 
 		<div
-			class="relative mt-16"
+			class="relative mt-8"
 			bind:this={list}
 			role="presentation"
 			onpointerleave={() => (hovered = -1)}
@@ -67,12 +67,11 @@
 					<li class="border-b border-ink-900/15" use:reveal={{ delay: i * 50 }}>
 						<a
 							href="/services/{service.slug}"
-							class="group grid grid-cols-[auto_1fr_auto] items-center gap-5 py-7 sm:gap-8 lg:grid-cols-[4rem_1fr_1fr_auto] lg:py-9"
+							class="group grid grid-cols-[auto_1fr_auto] items-center gap-5 py-5 sm:gap-8 lg:grid-cols-[4rem_1fr_1fr_auto] lg:py-6"
 							onpointerenter={() => (hovered = i)}
 							onfocus={() => (hovered = i)}
 						>
-							<span class="font-mono text-label text-ink-500">{String(i + 1).padStart(2, '0')}</span
-							>
+							<span class="text-label text-ink-500">{String(i + 1).padStart(2, '0')}</span>
 							<span class="flex items-center gap-4">
 								{#if !enabled}
 									<span class="hidden size-16 shrink-0 overflow-hidden rounded-sm sm:block">
@@ -80,7 +79,7 @@
 									</span>
 								{/if}
 								<span
-									class="font-display text-[clamp(1.6rem,1.1rem+2.4vw,3.4rem)] leading-[1.05] font-light tracking-[-0.025em] transition-[transform,color] duration-700 ease-out-expo group-hover:translate-x-3 group-hover:text-copper-600"
+									class="font-display text-[clamp(1.4rem,1.05rem+1.6vw,2.6rem)] leading-[1.05] font-medium tracking-[-0.025em] transition-[transform,color] duration-700 ease-out-expo group-hover:translate-x-3 group-hover:text-copper-600"
 								>
 									{service.title}
 								</span>

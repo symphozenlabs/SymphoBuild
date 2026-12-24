@@ -26,9 +26,7 @@
 		/>
 	</div>
 	<div class={cx('pt-5', large && 'lg:col-span-5 lg:pt-0 lg:pb-4')}>
-		<p
-			class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-label text-ink-500 uppercase"
-		>
+		<p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-label text-ink-500 uppercase">
 			{#if post.categories?.[0]}<span class="text-copper-600">{post.categories[0].title}</span>{/if}
 			<time datetime={post.publishedAt}>{formatDate(post.publishedAt, 'short')}</time>
 			{#if post.readMinutes}<span>{post.readMinutes} min read</span>{/if}

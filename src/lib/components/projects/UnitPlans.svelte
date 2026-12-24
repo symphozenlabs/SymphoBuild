@@ -88,7 +88,7 @@
 							/>
 						{:else}
 							<div
-								class="blueprint-grid grid aspect-[7/5] place-items-center bg-ink-800 font-mono text-label text-limestone-300 uppercase"
+								class="blueprint-grid grid aspect-[7/5] place-items-center bg-ink-800 text-label text-limestone-300 uppercase"
 							>
 								Plan to be added
 							</div>
@@ -97,12 +97,12 @@
 				{/key}
 			</div>
 			<div class="flex flex-col lg:col-span-5">
-				<p class="font-mono text-label text-ink-500 uppercase">Unit type</p>
+				<p class="text-label text-ink-500 uppercase">Unit type</p>
 				<h3 class="mt-2 font-display text-display-sm">{unit.name}</h3>
 				<dl class="mt-6 grid grid-cols-2 border-t border-ink-900/12">
 					{#each [['Bedrooms', unit.bedrooms ? `${unit.bedrooms} BHK` : null], ['Carpet area', unit.carpetArea ? `${formatNumber(unit.carpetArea)} sq ft` : null], ['Built-up area', unit.builtUpArea ? `${formatNumber(unit.builtUpArea)} sq ft` : null], ['Price', unit.priceLabel]].filter(([, v]) => v) as [label, value] (label)}
 						<div class="border-b border-ink-900/12 py-4 pr-3">
-							<dt class="font-mono text-label text-ink-500 uppercase">{label}</dt>
+							<dt class="text-label text-ink-500 uppercase">{label}</dt>
 							<dd class="mt-1 font-semibold">{value}</dd>
 						</div>
 					{/each}
@@ -111,7 +111,7 @@
 					<p class="mt-6 inline-flex items-center gap-3 text-sm">
 						<span
 							class={cx(
-								'rounded-pill px-3 py-1 font-mono text-[0.68rem] uppercase',
+								'rounded-pill px-3 py-1 text-[0.68rem] uppercase',
 								availability[unit.availability].cls
 							)}
 						>
@@ -136,13 +136,13 @@
 	{/if}
 
 	{#if showInventory}
-		<div class="mt-10 overflow-x-auto">
+		<div class="mt-8 overflow-x-auto">
 			<table class="w-full min-w-[34rem] text-left text-sm">
-				<caption class="mb-3 text-left font-mono text-label text-ink-500 uppercase"
+				<caption class="mb-3 text-left text-label text-ink-500 uppercase"
 					>Availability (updated by our sales team)</caption
 				>
 				<thead>
-					<tr class="border-b border-ink-900/20 font-mono text-label text-ink-500 uppercase">
+					<tr class="border-b border-ink-900/20 text-label text-ink-500 uppercase">
 						<th scope="col" class="py-3 pr-4 font-normal">Unit type</th>
 						<th scope="col" class="py-3 pr-4 font-normal">Area</th>
 						<th scope="col" class="py-3 pr-4 font-normal">Price</th>

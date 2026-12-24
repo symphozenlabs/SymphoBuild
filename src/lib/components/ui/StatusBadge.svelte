@@ -20,7 +20,7 @@
 
 <span
 	class={cx(
-		'inline-flex items-center gap-2 rounded-pill px-3 py-1.5 font-mono text-label uppercase backdrop-blur-sm',
+		'inline-flex items-center gap-2 rounded-pill px-3 py-1.5 text-label uppercase backdrop-blur-sm',
 		tones[status],
 		className
 	)}

@@ -65,7 +65,7 @@
 				>
 					<Icon size={26} aria-hidden="true" />
 				</button>
-				<p class="font-mono text-label text-limestone-100 uppercase">{cta}</p>
+				<p class="text-label text-limestone-100 uppercase">{cta}</p>
 				{#if href}
 					<a
 						{href}

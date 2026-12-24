@@ -49,7 +49,7 @@
 	{#if current && resolved}
 		<div class="flex h-full flex-col">
 			<div class="flex items-center justify-between gap-4 px-4 py-4 sm:px-8">
-				<p class="font-mono text-label uppercase" aria-live="polite">
+				<p class="text-label uppercase" aria-live="polite">
 					{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
 				</p>
 				<button
@@ -94,7 +94,7 @@
 				{/if}
 			</div>
 			<div class="px-4 py-5 text-center sm:px-8">
-				{#if current.title}<p class="font-display text-xl">{current.title}</p>{/if}
+				{#if current.title}<p class="font-display text-xl font-medium">{current.title}</p>{/if}
 				{#if current.caption}<p class="mt-1 text-sm text-limestone-300">{current.caption}</p>{/if}
 			</div>
 		</div>

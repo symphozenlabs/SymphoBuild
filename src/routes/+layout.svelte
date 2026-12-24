@@ -1,9 +1,6 @@
 <script lang="ts">
-	import '@fontsource-variable/newsreader/opsz.css';
-	import '@fontsource-variable/newsreader/opsz-italic.css';
-	import '@fontsource-variable/manrope/wght.css';
-	import '@fontsource/ibm-plex-mono/latin-400.css';
-	import '@fontsource/ibm-plex-mono/latin-500.css';
+	import '@fontsource-variable/albert-sans/wght.css';
+	import '@fontsource-variable/albert-sans/wght-italic.css';
 	import './layout.css';
 
 	import X from '@lucide/svelte/icons/x';
@@ -114,7 +111,7 @@
 			class="flex max-w-xl items-start gap-3 rounded-md bg-ink-900/95 py-3 pr-2 pl-4 text-xs leading-relaxed text-limestone-200 shadow-lift backdrop-blur"
 			role="note"
 		>
-			<span class="mt-0.5 font-mono text-copper-300 uppercase">Demo</span>
+			<span class="mt-0.5 text-copper-300 uppercase">Demo</span>
 			<p>{settings.demoNotice}</p>
 			<button
 				type="button"

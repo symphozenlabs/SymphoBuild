@@ -35,11 +35,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	const response = await resolve(event, {
-		// Preload only the Latin subsets of the three brand fonts.
+		// Preload only the upright Latin subset of the brand font.
 		preload: ({ type, path }) =>
-			type === 'js' ||
-			type === 'css' ||
-			(type === 'font' && /-latin-(opsz|wght|400)-normal/.test(path))
+			type === 'js' || type === 'css' || (type === 'font' && /-latin-wght-normal/.test(path))
 	});
 
 	response.headers.set('X-Content-Type-Options', 'nosniff');

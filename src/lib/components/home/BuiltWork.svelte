@@ -18,7 +18,7 @@
 	);
 </script>
 
-<section class="bg-limestone-200/60 py-section" aria-labelledby="work-heading">
+<section class="py-section" aria-labelledby="work-heading">
 	<div class="container-page">
 		<div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
 			<SectionHeading id="work-heading" eyebrow="Finished work" {heading} {intro} />
@@ -26,6 +26,6 @@
 				>Open the gallery</Button
 			>
 		</div>
-		<div class="mt-12 lg:mt-16"><PhotoWall {photos} size="lg" fill /></div>
+		<div class="mt-8 lg:mt-10"><PhotoWall {photos} size="lg" fill /></div>
 	</div>
 </section>

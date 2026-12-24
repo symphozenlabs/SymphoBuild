@@ -44,12 +44,12 @@
 	/>
 
 	<section class="container-page py-section-sm">
-		<div class="grid gap-12 lg:grid-cols-12">
+		<div class="grid gap-8 lg:grid-cols-12">
 			<div class="lg:col-span-7"><PortableText value={s.body} /></div>
 			{#if s.deliverables?.length}
 				<aside class="lg:col-span-4 lg:col-start-9" aria-labelledby="deliverables-heading">
 					<div class="sheet-frame p-7 lg:sticky lg:top-32">
-						<h2 id="deliverables-heading" class="font-mono text-label text-copper-600 uppercase">
+						<h2 id="deliverables-heading" class="text-label text-copper-600 uppercase">
 							What you receive
 						</h2>
 						<ul class="mt-5 flex flex-col gap-3">
@@ -77,22 +77,20 @@
 			<div class="container-page">
 				<SectionHeading id="process-heading" eyebrow="Process" heading="How it works" size="md" />
 				<ol
-					class="mt-12 grid gap-px overflow-hidden rounded-md bg-limestone-100/12 md:grid-cols-2 {COLS[
+					class="mt-8 grid gap-px overflow-hidden rounded-md bg-limestone-100/12 md:grid-cols-2 {COLS[
 						Math.min(s.process.length, 5)
 					] ?? 'lg:grid-cols-4'}"
 				>
 					{#each s.process as step, i (step._key)}
 						<li class="relative flex flex-col gap-5 bg-ink-900 p-7" use:reveal={{ delay: i * 80 }}>
-							<span class="font-display text-display-md font-light text-copper-400"
+							<span class="font-display text-display-md font-medium text-copper-400"
 								>{String(i + 1).padStart(2, '0')}</span
 							>
 							<h3 class="font-display text-xl">{step.title}</h3>
 							{#if step.description}<p class="text-sm leading-relaxed text-limestone-300">
 									{step.description}
 								</p>{/if}
-							{#if step.duration}<p
-									class="mt-auto font-mono text-label text-limestone-400 uppercase"
-								>
+							{#if step.duration}<p class="mt-auto text-label text-limestone-400 uppercase">
 									{step.duration}
 								</p>{/if}
 						</li>
@@ -110,7 +108,7 @@
 				heading="Where we've delivered this"
 				size="md"
 			/>
-			<div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+			<div class="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
 				{#each s.relatedProjects as p (p._id)}<ProjectCard project={p} />{/each}
 			</div>
 		</section>
@@ -129,7 +127,7 @@
 	{/if}
 
 	<section class="py-section-sm" aria-labelledby="service-enquiry">
-		<div class="container-page grid gap-12 lg:grid-cols-12">
+		<div class="container-page grid gap-8 lg:grid-cols-12">
 			<div class="lg:col-span-4">
 				<SectionHeading
 					id="service-enquiry"
@@ -139,8 +137,8 @@
 					size="md"
 				/>
 				{#if s.others?.length}
-					<nav aria-label="Other services" class="mt-10">
-						<p class="font-mono text-label text-ink-500 uppercase">Other services</p>
+					<nav aria-label="Other services" class="mt-8">
+						<p class="text-label text-ink-500 uppercase">Other services</p>
 						<ul class="mt-3 flex flex-col">
 							{#each s.others as o (o.slug)}
 								<li>

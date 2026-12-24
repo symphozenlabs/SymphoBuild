@@ -12,11 +12,11 @@
 </svelte:head>
 
 <section
-	class="container-page grid min-h-[80svh] items-center gap-12 pt-[calc(var(--spacing-header)+3rem)] pb-section lg:grid-cols-2"
+	class="container-page grid min-h-[80svh] items-center gap-8 pt-[calc(var(--spacing-header)+1.75rem)] pb-section lg:grid-cols-2"
 >
 	<div>
 		<p class="sheet-label">Error {page.status}</p>
-		<h1 class="mt-6 text-display-xl font-light">
+		<h1 class="mt-4 text-display-xl font-medium">
 			{notFound ? 'This address isn’t on our drawings.' : 'Something on site needs our attention.'}
 		</h1>
 		<p class="mt-6 max-w-lg text-lede text-ink-600">
@@ -24,7 +24,7 @@
 				? 'The page may have moved, or the link may be mistyped. Try one of these instead.'
 				: (page.error?.message ?? 'Please try again in a moment.')}
 		</p>
-		<div class="mt-10 flex flex-wrap gap-3">
+		<div class="mt-8 flex flex-wrap gap-3">
 			<Button href="/">Back to home</Button>
 			<Button href="/projects" variant="secondary">Explore projects</Button>
 			<Button href="/contact" variant="ghost">Contact us</Button>

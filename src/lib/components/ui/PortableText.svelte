@@ -89,7 +89,7 @@
 						sizes="(min-width: 1024px) 720px, 100vw"
 						class="rounded-md"
 					/>
-					{#if b.caption}<figcaption class="mt-3 font-mono text-label text-ink-500 uppercase">
+					{#if b.caption}<figcaption class="mt-3 text-label text-ink-500 uppercase">
 							{b.caption as string}
 						</figcaption>{/if}
 				</figure>

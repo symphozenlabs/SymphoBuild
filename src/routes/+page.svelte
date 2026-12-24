@@ -60,7 +60,7 @@
 {/if}
 
 {#if home.posts?.length}
-	<section class="bg-limestone-200/60 py-section" aria-labelledby="insights-heading">
+	<section class="py-section" aria-labelledby="insights-heading">
 		<div class="container-page">
 			<div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
 				<SectionHeading
@@ -74,7 +74,7 @@
 					>All insights</Button
 				>
 			</div>
-			<div class="mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+			<div class="mt-10 grid gap-8 md:grid-cols-3 md:gap-8">
 				{#each home.posts as post, i (post._id)}
 					<div use:reveal={{ delay: i * 100 }}><PostCard {post} /></div>
 				{/each}
@@ -85,7 +85,7 @@
 
 {#if home.faqs?.length}
 	<section
-		class="container-page grid gap-12 py-section lg:grid-cols-12"
+		class="container-page grid gap-8 py-section lg:grid-cols-12"
 		aria-labelledby="faq-heading"
 	>
 		<div class="lg:col-span-4">

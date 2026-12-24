@@ -111,7 +111,7 @@
 							eyebrow={sec.eyebrow}
 							heading={sec.heading}
 							size="md"
-							class="mb-10"
+							class="mb-6"
 						/>{/if}
 					<PortableText value={sec.body} />
 				</div>
@@ -119,7 +119,7 @@
 		</section>
 	{:else if sec._type === 'imageTextSection'}
 		<section class="container-page py-section-sm" aria-labelledby={hid}>
-			<div class="grid items-center gap-12 lg:grid-cols-12">
+			<div class="grid items-center gap-8 lg:grid-cols-12">
 				<div
 					class={cx(
 						'overflow-hidden rounded-lg lg:col-span-6',
@@ -158,7 +158,7 @@
 					size="md"
 				/>
 				{#if sec.style === 'list'}
-					<ul class="mt-12 border-t border-ink-900/12">
+					<ul class="mt-8 border-t border-ink-900/12">
 						{#each sec.features ?? [] as f, i (f._key)}
 							<li
 								class="grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-1 border-b border-ink-900/12 py-6 sm:grid-cols-[3rem_1fr_1.2fr]"
@@ -173,16 +173,16 @@
 				{:else}
 					<ul
 						class={cx(
-							'mt-12 grid gap-px overflow-hidden rounded-md sm:grid-cols-2',
+							'mt-8 grid gap-px overflow-hidden rounded-md sm:grid-cols-2',
 							sec.style === 'spec'
 								? 'bg-limestone-100/12 lg:grid-cols-3'
-								: 'bg-ink-900/10 lg:grid-cols-4'
+								: 'bg-ink-900/12 p-px lg:grid-cols-4'
 						)}
 					>
 						{#each sec.features ?? [] as f, i (f._key)}
 							<li
 								class={cx(
-									'flex flex-col gap-8 p-7 sm:p-8',
+									'flex flex-col gap-6 p-6 sm:p-7',
 									sec.style === 'spec' ? 'bg-ink-900' : 'bg-limestone-100'
 								)}
 								use:reveal={{ delay: i * 70 }}
@@ -212,14 +212,16 @@
 		</section>
 	{:else if sec._type === 'statsSection'}
 		<section class="container-page py-section-sm" aria-labelledby={sec.heading ? hid : undefined}>
-			{#if sec.heading}<h2 id={hid} class="font-mono text-label text-ink-500 uppercase">
+			{#if sec.heading}<h2 id={hid} class="text-label text-ink-500 uppercase">
 					{sec.heading}
 				</h2>{/if}
 			<dl class="mt-8 grid grid-cols-2 gap-8 border-t border-ink-900/12 pt-10 lg:grid-cols-4">
 				{#each sec.stats ?? [] as st (st._key)}
 					<div class="flex flex-col-reverse gap-2">
 						<dt class="text-sm text-ink-600">{st.label}</dt>
-						<dd class="font-display text-[clamp(2.6rem,2rem+2.5vw,4.5rem)] leading-none font-light">
+						<dd
+							class="font-display text-[clamp(2.4rem,1.9rem+2.2vw,4rem)] leading-none font-medium"
+						>
 							{st.prefix ?? ''}<span use:countUp={{ value: st.value, decimals: st.decimals ?? 0 }}
 								>{st.value}</span
 							><span class="text-copper-600">{st.suffix ?? ''}</span>
@@ -237,7 +239,7 @@
 				intro={sec.intro}
 				size="md"
 			/>
-			<ul class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
+			<ul class="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
 				{#each sec.members ?? [] as m, i (m._id)}
 					<li class="group" use:reveal={{ delay: i * 80 }}>
 						{#if m.photo}<div class="overflow-hidden rounded-md">
@@ -257,7 +259,7 @@
 						>
 							{m.name}
 						</h3>
-						{#if m.role}<p class="font-mono text-label text-copper-600 uppercase">{m.role}</p>{/if}
+						{#if m.role}<p class="text-label text-copper-600 uppercase">{m.role}</p>{/if}
 						{#if m.bio}<p class="mt-2 text-sm leading-relaxed text-ink-600">{m.bio}</p>{/if}
 					</li>
 				{/each}
@@ -267,7 +269,7 @@
 		<section class="container-page py-section-sm" aria-labelledby={hid}>
 			<SectionHeading id={hid} eyebrow={sec.eyebrow} heading={sec.heading} size="md" />
 			<ol
-				class="relative mt-14 grid gap-10 border-t border-ink-900/15 pt-10 md:grid-cols-5 md:gap-6"
+				class="relative mt-8 grid gap-10 border-t border-ink-900/15 pt-10 md:grid-cols-5 md:gap-6"
 			>
 				{#each sec.items ?? [] as item, i (item._key)}
 					<li class="relative" use:reveal={{ delay: i * 90 }}>
@@ -275,7 +277,7 @@
 							class="absolute -top-[2.85rem] left-0 size-3 rounded-full border-2 border-limestone-100 bg-copper-500"
 							aria-hidden="true"
 						></span>
-						<p class="font-display text-display-md font-light text-copper-600">{item.year}</p>
+						<p class="font-display text-display-md font-medium text-copper-600">{item.year}</p>
 						<h3 class="mt-3 font-semibold">{item.title}</h3>
 						<p class="mt-2 text-sm leading-relaxed text-ink-600">{item.description}</p>
 					</li>
@@ -292,11 +294,11 @@
 				size="md"
 			/>
 			<ol
-				class="mt-12 grid gap-px overflow-hidden rounded-md bg-ink-900/10 sm:grid-cols-2 lg:grid-cols-3"
+				class="mt-8 grid gap-px overflow-hidden rounded-md bg-ink-900/12 p-px sm:grid-cols-2 lg:grid-cols-3"
 			>
 				{#each sec.steps ?? [] as step, i (step._key)}
 					<li class="flex flex-col gap-6 bg-limestone-100 p-7" use:reveal={{ delay: i * 60 }}>
-						<div class="flex items-center justify-between font-mono text-label uppercase">
+						<div class="flex items-center justify-between text-label uppercase">
 							<span class="text-copper-600">Step {String(i + 1).padStart(2, '0')}</span>
 							{#if step.duration}<span class="text-ink-500">{step.duration}</span>{/if}
 						</div>
@@ -315,10 +317,10 @@
 				intro={sec.intro}
 				size="md"
 			/>
-			<div class="mt-12 grid gap-10 lg:grid-cols-3">
+			<div class="mt-8 grid gap-10 lg:grid-cols-3">
 				{#each sec.groups ?? [] as group (group._key)}
 					<div class="sheet-frame p-6" use:reveal>
-						<h3 class="font-mono text-label text-copper-600 uppercase">{group.category}</h3>
+						<h3 class="text-label text-copper-600 uppercase">{group.category}</h3>
 						<dl class="mt-4 divide-y divide-ink-900/10">
 							{#each group.items as item (item._key)}
 								<div class="py-4">
@@ -326,7 +328,7 @@
 									<dd class="mt-1 text-sm leading-relaxed text-ink-600">
 										{item.detail}
 										{#if item.brand}<span
-												class="mt-1 block font-mono text-[0.68rem] tracking-wider text-ink-500 uppercase"
+												class="mt-1 block text-[0.68rem] tracking-wider text-ink-500 uppercase"
 												>{item.brand}</span
 											>{/if}
 									</dd>
@@ -346,7 +348,7 @@
 				intro={sec.intro}
 				size="md"
 			/>
-			<ul class="mt-12 grid gap-4 md:grid-cols-3">
+			<ul class="mt-8 grid gap-4 md:grid-cols-3">
 				{#each sec.items ?? [] as item (item._key)}
 					<li
 						class={cx(
@@ -360,7 +362,7 @@
 							<Award size={24} class="text-copper-600" aria-hidden="true" />
 							<span
 								class={cx(
-									'rounded-pill px-2.5 py-1 font-mono text-[0.65rem] uppercase',
+									'rounded-pill px-2.5 py-1 text-[0.65rem] uppercase',
 									item.status === 'verified'
 										? 'bg-sage-600 text-limestone-50'
 										: 'bg-limestone-300 text-ink-800'
@@ -389,7 +391,7 @@
 			<SectionHeading id={hid} eyebrow={sec.eyebrow} heading={sec.heading} size="md" />
 			<ul
 				class={cx(
-					'mt-12 grid gap-px overflow-hidden rounded-md bg-ink-900/10',
+					'mt-8 grid gap-px overflow-hidden rounded-md bg-ink-900/12 p-px',
 					(sec.items?.length ?? 0) % 3 === 0 ? 'md:grid-cols-3' : 'md:grid-cols-2'
 				)}
 			>
@@ -417,10 +419,10 @@
 	{:else if sec._type === 'testimonialsSection' && sec.testimonials?.length}
 		<section class="container-page py-section-sm" aria-labelledby={hid}>
 			<SectionHeading id={hid} eyebrow={sec.eyebrow} heading={sec.heading} size="md" />
-			<div class="mt-10 grid gap-6 md:grid-cols-2">
+			<div class="mt-8 grid gap-6 md:grid-cols-2">
 				{#each sec.testimonials as t (t._id)}
 					<figure class="rounded-md bg-limestone-50 p-8 shadow-hairline" use:reveal>
-						<blockquote class="font-display text-2xl leading-snug font-light">
+						<blockquote class="font-display text-2xl leading-snug font-medium">
 							“{t.quote}”
 						</blockquote>
 						<figcaption class="mt-6 text-sm">
@@ -435,7 +437,7 @@
 	{:else if sec._type === 'projectsSection' && sec.projects?.length}
 		<section class="container-page py-section-sm" aria-labelledby={hid}>
 			<SectionHeading id={hid} eyebrow={sec.eyebrow} heading={sec.heading} size="md" />
-			<div class="mt-12 grid gap-10 sm:grid-cols-2">
+			<div class="mt-8 grid gap-10 sm:grid-cols-2">
 				{#each sec.projects as p (p._id)}<ProjectCard project={p} />{/each}
 			</div>
 		</section>
@@ -443,21 +445,19 @@
 		<section class="container-page py-section-sm" aria-labelledby={sec.heading ? hid : undefined}>
 			{#if sec.heading}<h2 id={hid} class="sr-only">{sec.heading}</h2>{/if}
 			<ol
-				class="grid gap-px overflow-hidden rounded-md bg-ink-900/10 md:grid-cols-2 lg:grid-cols-3"
+				class="grid gap-px overflow-hidden rounded-md bg-ink-900/12 p-px md:grid-cols-2 lg:grid-cols-3"
 			>
 				{#each guides ?? [] as g, i (g._id)}
 					<li
-						class="group relative flex min-h-[19rem] flex-col bg-limestone-100 p-8 transition-colors duration-500 hover:bg-limestone-50"
+						class="group relative flex flex-col bg-limestone-100 p-7 transition-colors duration-500 hover:bg-limestone-200/70"
 						use:reveal={{ delay: i * 60 }}
 					>
 						<div class="flex items-center justify-between">
-							<span class="font-mono text-label text-ink-500"
-								>Guide {String(i + 1).padStart(2, '0')}</span
-							>
+							<span class="text-label text-ink-500">Guide {String(i + 1).padStart(2, '0')}</span>
 							<span class="text-copper-600"><Icon name={g.icon} size={26} strokeWidth={1.3} /></span
 							>
 						</div>
-						<h3 class="mt-auto pt-10 font-display text-display-sm">
+						<h3 class="pt-8 font-display text-display-sm">
 							<a
 								href="/buyers-guide/{g.slug}"
 								class="after:absolute after:inset-0 after:content-['']">{g.title}</a
@@ -465,7 +465,7 @@
 						</h3>
 						{#if g.excerpt}<p class="mt-3 text-ink-600">{g.excerpt}</p>{/if}
 						<span
-							class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-copper-600"
+							class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-copper-600"
 							aria-hidden="true"
 						>
 							Read guide <ArrowUpRight
@@ -479,7 +479,7 @@
 		</section>
 	{:else if sec._type === 'formSection'}
 		<section id={sec.anchor} class="py-section-sm" aria-labelledby={hid}>
-			<div class="container-page grid gap-12 lg:grid-cols-12">
+			<div class="container-page grid gap-8 lg:grid-cols-12">
 				<div class="lg:col-span-4">
 					<div class="lg:sticky lg:top-32">
 						<SectionHeading
@@ -507,18 +507,18 @@
 			<h2 id={hid} class="sr-only">{sec.heading ?? 'Contact details'}</h2>
 			<div class="grid gap-6 lg:grid-cols-12">
 				<div
-					class="grid gap-px overflow-hidden rounded-lg bg-ink-900/10 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
+					class="grid gap-px overflow-hidden rounded-lg bg-ink-900/12 p-px sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
 				>
 					<div class="flex flex-col gap-2 bg-limestone-50 p-7">
 						<MapPin size={20} class="text-copper-600" aria-hidden="true" />
-						<h3 class="font-mono text-label text-ink-500 uppercase">Studio</h3>
+						<h3 class="text-label text-ink-500 uppercase">Studio</h3>
 						<address class="text-lg leading-relaxed not-italic">
 							{a?.line1}<br />{#if a?.line2}{a.line2}<br />{/if}{a?.city}
 							{a?.postalCode}<br />{a?.state}
 						</address>
 					</div>
 					<div class="flex flex-col gap-3 bg-limestone-50 p-7">
-						<h3 class="font-mono text-label text-ink-500 uppercase">Talk to us</h3>
+						<h3 class="text-label text-ink-500 uppercase">Talk to us</h3>
 						{#if telLink(settings)}<a
 								href={telLink(settings)}
 								class="inline-flex items-center gap-3 text-lg font-semibold"
@@ -541,14 +541,14 @@
 					</div>
 					<div class="flex flex-col gap-2 bg-limestone-50 p-7">
 						<Clock size={20} class="text-copper-600" aria-hidden="true" />
-						<h3 class="font-mono text-label text-ink-500 uppercase">Hours</h3>
+						<h3 class="text-label text-ink-500 uppercase">Hours</h3>
 						{#each settings.businessHours ?? [] as h (h._key)}<p>
 								<span class="font-semibold">{h.days}</span> — {h.hours}
 							</p>{/each}
 					</div>
 					{#if settings.serviceAreas?.length}
 						<div class="flex flex-col gap-3 bg-limestone-50 p-7">
-							<h3 class="font-mono text-label text-ink-500 uppercase">Service areas</h3>
+							<h3 class="text-label text-ink-500 uppercase">Service areas</h3>
 							<ul class="flex flex-wrap gap-2">
 								{#each settings.serviceAreas as area (area)}<li
 										class="rounded-pill border border-ink-900/15 px-3 py-1.5 text-sm"
@@ -575,10 +575,10 @@
 	{:else if sec._type === 'quoteSection'}
 		<section class="container-page py-section" aria-label="Quote">
 			<figure class="mx-auto max-w-4xl text-center" use:reveal>
-				<blockquote class="font-display text-display-lg font-light italic">
+				<blockquote class="font-display text-display-lg font-medium italic">
 					“{sec.quote}”
 				</blockquote>
-				{#if sec.attribution}<figcaption class="mt-6 font-mono text-label text-ink-500 uppercase">
+				{#if sec.attribution}<figcaption class="mt-6 text-label text-ink-500 uppercase">
 						{sec.attribution}
 					</figcaption>{/if}
 			</figure>
@@ -586,7 +586,7 @@
 	{:else if sec._type === 'ctaSection'}
 		<section class="container-page py-section-sm" aria-labelledby={hid}>
 			<div
-				class="on-dark relative overflow-hidden rounded-xl bg-ink-900 px-6 py-16 text-limestone-50 sm:px-12 lg:px-16"
+				class="on-dark relative overflow-hidden rounded-xl bg-ink-900 px-6 py-12 text-limestone-50 sm:px-12 lg:px-16"
 			>
 				<div class="blueprint-grid absolute inset-0" aria-hidden="true"></div>
 				<div class="relative flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">

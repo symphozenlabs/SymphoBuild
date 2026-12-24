@@ -62,7 +62,7 @@
 	</div>
 	<div class="flex items-start justify-between gap-4 pt-5">
 		<div>
-			<p class="font-mono text-label text-ink-500 uppercase">
+			<p class="text-label text-ink-500 uppercase">
 				{[TYPE_LABELS[project.propertyType], project.mediaKind && MEDIA_LABELS[project.mediaKind]]
 					.filter(Boolean)
 					.join(' · ')}

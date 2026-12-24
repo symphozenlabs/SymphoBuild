@@ -14,7 +14,7 @@
 >
 	{#snippet fields({ errors, values })}
 		<fieldset class="flex flex-col gap-5">
-			<legend class="mb-4 font-mono text-label text-ink-500 uppercase">01 — About the land</legend>
+			<legend class="mb-4 text-label text-ink-500 uppercase">01 — About the land</legend>
 			<div class="grid gap-5 sm:grid-cols-2">
 				<Field
 					name="landLocation"
@@ -96,7 +96,7 @@
 			/>
 		</fieldset>
 		<fieldset class="flex flex-col gap-5">
-			<legend class="mb-4 font-mono text-label text-ink-500 uppercase">02 — Your details</legend>
+			<legend class="mb-4 text-label text-ink-500 uppercase">02 — Your details</legend>
 			<div class="grid gap-5 sm:grid-cols-2">
 				<Field
 					name="name"

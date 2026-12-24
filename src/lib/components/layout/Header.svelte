@@ -144,7 +144,7 @@
 										class="group flex items-center justify-between gap-4 rounded-sm bg-ink-900 p-5 text-limestone-50"
 									>
 										<span>
-											<span class="block font-display text-2xl">{item.label}</span>
+											<span class="block font-display text-2xl font-medium">{item.label}</span>
 											{#if item.description}<span class="mt-1 block text-sm text-limestone-300"
 													>{item.description}</span
 												>{/if}
