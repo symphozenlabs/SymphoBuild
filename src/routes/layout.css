@@ -4,6 +4,10 @@
 /* `js:` variant — styles that only apply once JavaScript has booted (progressive enhancement) */
 @custom-variant js (&:where(.js *));
 
+/* `wide:` variant — desktop-sized landscape screens, where the home film runs full-bleed with
+   the villa centred (BuildStory). Matches the film's own landscape breakpoint. */
+@custom-variant wide (@media (min-width: 64rem) and (min-aspect-ratio: 5/4));
+
 /* ───────────────────────────────────────────────────────────────────────────
    Spacecraft Associates — design tokens
    "Drawing to building": an architecture-journal palette of ink, limestone,

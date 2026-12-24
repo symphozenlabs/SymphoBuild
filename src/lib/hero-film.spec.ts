@@ -30,12 +30,19 @@ describe('hero film timeline', () => {
 	// The live Sanity content before the Aftercare step was added: six steps, no aftercare.
 	const SIX = ['design', 'approvals', 'structure', 'envelope', 'finishes', 'handover'];
 
-	/** A story with 900 px screens: the hero and intro, then steps of 1000 px each. */
+	/**
+	 * A story with 900 px screens: the hero and intro, then steps as tall as BuildStory makes
+	 * them, 13% of the screen per second of film with at least 90% of a screen each.
+	 */
 	const layout = (stages: string[]) => {
 		const windows = stepWindows(stages);
-		const steps = stages.map((_, i) => 1700 + i * 1000);
-		const end = 1700 + stages.length * 1000;
-		return { windows, steps, end, anchors: scrollAnchors({ top: 0, end, steps, windows }) };
+		const steps: number[] = [];
+		let y = 1700;
+		for (const [a, b] of windows) {
+			steps.push(y);
+			y += Math.max(810, (b - a) * 117);
+		}
+		return { windows, steps, end: y, anchors: scrollAnchors({ top: 0, end: y, steps, windows }) };
 	};
 
 	it('shows the first frame at the top and the last one as the stage lets go', () => {
@@ -51,7 +58,7 @@ describe('hero film timeline', () => {
 		const [a, b] = STAGE_WINDOWS.envelope;
 		expect(filmTimeAt(steps[0], anchors)).toBeCloseTo(HERO_SPAN);
 		expect(filmTimeAt(steps[3], anchors)).toBeCloseTo(a);
-		expect(filmTimeAt(steps[3] + 500, anchors)).toBeCloseTo((a + b) / 2);
+		expect(filmTimeAt((steps[3] + steps[4]) / 2, anchors)).toBeCloseTo((a + b) / 2);
 	});
 
 	it('moves the film with every bit of scrolling: no dead stretches and no jumps', () => {
@@ -103,7 +110,7 @@ describe('hero film timeline', () => {
 
 	it('picks the nearest still for reduced motion', () => {
 		expect(stillAt(0)).toBe('/hero/stage-0.jpg');
-		expect(stillAt(15)).toBe('/hero/stage-3.jpg');
+		expect(stillAt(17)).toBe('/hero/stage-3.jpg');
 		expect(stillAt(STAGE_WINDOWS.aftercare[1])).toBe('/hero/stage-6.jpg');
 		expect(stillAt(FILM.duration)).toBe('/hero/stage-7.jpg');
 	});

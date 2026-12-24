@@ -1,17 +1,18 @@
 /**
- * Timeline of the home-page construction film (static/hero, generated with Higgsfield and
- * upscaled to 1080p). Drawings on the site table → plot marked out → excavation and frame →
- * envelope → finishes → blue-hour reveal (aftercare) → the keys handed to the homeowners
+ * Timeline of the home-page construction film (static/hero): a 3BHK villa, centred in frame,
+ * made with Gemini video, edited into SpaceCraft-Final.mp4 and upscaled to 1080p. Wireframe
+ * design on the empty plot → plot marked out → footings and concrete frame → brick walls →
+ * finishes and a push-in to the porch → dusk, lights on (aftercare) → the family walks in
  * (handover). Scrolling through the process steps scrubs it; each step's `stage` (set in
  * Sanity) picks its window below.
  */
 
 /** Bump when the film files are re-encoded so browsers and CDNs fetch the new versions. */
-const VERSION = '2026-11-07';
-const PREVIEW_VERSION = '2026-12-17b';
+const VERSION = '2026-12-24';
+const PREVIEW_VERSION = '2026-12-24';
 
 export const FILM = {
-	duration: 35.166,
+	duration: 65.5,
 	width: 1920,
 	height: 1080,
 	poster: '/hero/hero-poster.jpg'
@@ -19,7 +20,7 @@ export const FILM = {
 
 const FPS = 24;
 /** Segment boundaries (frame numbers); must match CUTS in assets-src/hero-video/segments.sh. */
-const CUTS = [0, 110, 223, 379, 494, 597, 696, 844];
+const CUTS = [0, 228, 456, 682, 896, 1120, 1340, 1572];
 
 /**
  * The film in stage-aligned pieces (keyframe every 16 frames). Each is downloaded on its own,
@@ -129,30 +130,30 @@ export function loadOrder(time: number): number[] {
 }
 
 /** Seconds of film that play while the hero and the process introduction scroll past. */
-export const HERO_SPAN = 2.6;
+export const HERO_SPAN = 3;
 
 /** Film window (seconds) for each Sanity process stage. */
 export const STAGE_WINDOWS: Record<string, readonly [number, number]> = {
-	design: [HERO_SPAN, 4.6], // drawings on the site table
-	approvals: [4.6, 9.3], // camera rises to the marked-out plot
-	foundation: [9.3, 12.2], // excavation and raft
-	structure: [9.3, 15.8], // raft → full concrete frame (includes foundation unless that has its own step)
-	envelope: [15.8, 20.6], // blockwork, glazing, terracotta fins
-	finishes: [20.6, 24.9], // crane down, landscape, lights on
-	aftercare: [24.9, 29.0], // blue-hour pull-back over the finished tower
-	handover: [29.0, FILM.duration] // keys handed to the homeowners at the entrance
+	design: [HERO_SPAN, 9.5], // the wireframe villa standing on the empty plot
+	approvals: [9.5, 12], // wireframe fades, the plot is marked out
+	foundation: [12, 15], // footings and ground-floor columns
+	structure: [12, 19], // footings → full concrete frame (includes foundation unless that has its own step)
+	envelope: [19, 28.4], // brick walls go up
+	finishes: [28.4, 41], // cladding, louvers, lawn; the camera moves in to the porch
+	aftercare: [41, 55.8], // pull back to dusk as the lights come on
+	handover: [55.8, FILM.duration] // the family walks up the path and in at the door
 };
 
 /** Stills taken from the film, used for reduced motion / data saver instead of scrubbing. */
 export const STILLS = [
 	{ src: '/hero/stage-0.jpg', at: 0.5 },
-	{ src: '/hero/stage-1.jpg', at: 4.3 },
-	{ src: '/hero/stage-2.jpg', at: 9.0 },
-	{ src: '/hero/stage-3.jpg', at: 15.5 },
-	{ src: '/hero/stage-4.jpg', at: 20.3 },
-	{ src: '/hero/stage-5.jpg', at: 24.6 },
-	{ src: '/hero/stage-6.jpg', at: 28.7 },
-	{ src: '/hero/stage-7.jpg', at: 35.0 }
+	{ src: '/hero/stage-1.jpg', at: 8.5 },
+	{ src: '/hero/stage-2.jpg', at: 11.8 },
+	{ src: '/hero/stage-3.jpg', at: 17.6 },
+	{ src: '/hero/stage-4.jpg', at: 28.0 },
+	{ src: '/hero/stage-5.jpg', at: 40.5 },
+	{ src: '/hero/stage-6.jpg', at: 55.0 },
+	{ src: '/hero/stage-7.jpg', at: 65.4 }
 ] as const;
 
 export type FilmWindow = readonly [number, number];
@@ -160,8 +161,8 @@ export type FilmWindow = readonly [number, number];
 /**
  * Film windows for the process steps, in order. Each step starts where its stage starts in
  * STAGE_WINDOWS and runs until the next step begins, so the film plays continuously even when
- * Sanity leaves a stage out (e.g. no Aftercare step: Finishes plays on through the blue-hour
- * reveal instead of the film jumping to the handover). The first step picks up where the hero
+ * Sanity leaves a stage out (e.g. no Aftercare step: Finishes plays on through the dusk
+ * scene instead of the film jumping to the handover). The first step picks up where the hero
  * leaves off. Steps without a known stage, or in an order that would run the film backwards,
  * share the film evenly. When a separate "foundation" step exists, "structure" starts after it.
  */
@@ -177,7 +178,7 @@ export function stepWindows(stages: readonly (string | undefined)[]): FilmWindow
 	const ordered = starts.every((t, i) => i === 0 || t > starts[i - 1]);
 	if (!ordered) starts = stages.map((_, i) => even(i));
 	starts[0] = HERO_SPAN;
-	// The last step ends where its own stage ends (Finishes stops before the reveal), or at
+	// The last step ends where its own stage ends (Finishes stops before dusk), or at
 	// the end of the film.
 	const last = (ordered && known(stages[n - 1])?.[1]) || FILM.duration;
 	return starts.map((a, i) => [a, i + 1 < n ? starts[i + 1] : Math.max(last, a)]);
