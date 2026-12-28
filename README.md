@@ -1,6 +1,6 @@
-# Spacecraft Associates — website & content studio
+# Brick & Grid — website & content studio
 
-A design-led website for **Spacecraft Associates**, a construction and real-estate company, built with SvelteKit and managed entirely in Sanity Studio.
+A design-led website for **Brick & Grid**, a construction and real-estate company, built with SvelteKit and managed entirely in Sanity Studio.
 
 - **Website** (repo root): SvelteKit 2 · Svelte 5 · TypeScript · Tailwind CSS 4
 - **Studio** (`/studio`): Sanity Studio with a custom desk structure, page builder and leads inbox
@@ -95,7 +95,7 @@ Every effect respects `prefers-reduced-motion`.
 
 Content is cached at the edge for 5 minutes with background revalidation (`s-maxage=300, stale-while-revalidate`), so published edits appear within a few minutes. To make updates instant, add a Sanity webhook that triggers a redeploy or cache purge on your host.
 
-## 4. Editing content (for the Spacecraft Associates team)
+## 4. Editing content (for the Brick & Grid team)
 
 Everything a visitor reads is editable in the Studio:
 

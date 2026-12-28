@@ -320,7 +320,7 @@
 			<div
 				class="absolute top-[calc(var(--spacing-header)+1.25rem)] right-gutter hidden text-right text-label text-limestone-300 uppercase md:block"
 			>
-				<p>Drawing SA—01 · Scale 1:500</p>
+				<p>Drawing BG—01 · Scale 1:500</p>
 				{#if hero?.coordinatesLabel}<p class="mt-1 text-limestone-400">
 						{hero.coordinatesLabel}
 					</p>{/if}
@@ -391,7 +391,7 @@
 					</p>{/if}
 				<SplitText
 					as="h1"
-					text={hero?.headline ?? 'Spacecraft Associates'}
+					text={hero?.headline ?? 'Brick & Grid'}
 					class="text-[length:min(var(--text-display-2xl),9svh)] leading-[0.92] font-medium tracking-[-0.04em] text-balance wide:text-[length:min(var(--text-display-xl),7.5svh)] [&_.split-word:nth-last-child(-n+2)]:italic"
 				/>
 				{#if hero?.intro}

@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>{notFound ? 'Page not found' : 'Something went wrong'} | Spacecraft Associates</title>
+	<title>{notFound ? 'Page not found' : 'Something went wrong'} | Brick &amp; Grid</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

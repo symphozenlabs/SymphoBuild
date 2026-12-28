@@ -37,7 +37,7 @@ export const siteSettings = defineType({
 			type: 'imageWithAlt',
 			group: 'brand',
 			description:
-				'Optional. Without a logo the built-in Spacecraft Associates wordmark is used. SVG or transparent PNG recommended.'
+				'Optional. Without a logo the built-in Brick & Grid wordmark is used. SVG or transparent PNG recommended.'
 		}),
 		defineField({ name: 'logoText', title: 'Wordmark text', type: 'string', group: 'brand' }),
 		defineField({

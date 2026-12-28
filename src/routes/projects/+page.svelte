@@ -53,7 +53,7 @@
 	heading={data.page?.hero?.heading ?? 'Projects'}
 	intro={data.page?.hero?.intro}
 	crumbs={[{ label: 'Projects' }]}
-	sheet="SA—P · Catalogue"
+	sheet="BG—P · Catalogue"
 />
 
 <section class="container-page pb-section" aria-labelledby="results-heading">

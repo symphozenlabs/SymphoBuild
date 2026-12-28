@@ -65,7 +65,7 @@
 			<div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
 				<SectionHeading
 					id="insights-heading"
-					number="SA—07"
+					number="BG—07"
 					eyebrow="Insights"
 					heading={home.insightsHeading}
 					intro={home.insightsIntro}
@@ -92,7 +92,7 @@
 			<div class="lg:sticky lg:top-32">
 				<SectionHeading
 					id="faq-heading"
-					number="SA—08"
+					number="BG—08"
 					eyebrow="FAQ"
 					heading={home.faqHeading}
 					size="md"

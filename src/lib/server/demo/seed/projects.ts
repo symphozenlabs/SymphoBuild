@@ -47,7 +47,7 @@ function project(i: ProjectInput): SeedDoc {
 		gallery: gallery(...i.gallery),
 		showInventory: false,
 		relatedProjects: refs(i.related.map((id) => `project.${id}`)),
-		seo: seo(`${i.title} — Spacecraft Associates`, i.tagline)
+		seo: seo(`${i.title} — Brick & Grid`, i.tagline)
 	};
 }
 

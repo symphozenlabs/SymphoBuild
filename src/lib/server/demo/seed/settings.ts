@@ -4,16 +4,15 @@ import type { SeedDoc } from './helpers.ts';
 export const siteSettings: SeedDoc = {
 	_id: 'siteSettings',
 	_type: 'siteSettings',
-	siteName: 'Spacecraft Associates',
+	siteName: 'Brick & Grid',
 	tagline: 'Design-led construction & real estate',
-	logoText: 'Spacecraft Associates',
+	logoText: 'Brick & Grid',
 	contact: {
 		phone: '+919000000000',
 		phoneDisplay: '+91 90000 00000',
-		email: 'hello@spacecraftassociates.example',
+		email: 'hello@brickandgrid.example',
 		whatsapp: '919000000000',
-		whatsappMessage:
-			'Hello Spacecraft Associates, I would like to know more{context}. Please get in touch.'
+		whatsappMessage: 'Hello Brick & Grid, I would like to know more{context}. Please get in touch.'
 	},
 	address: {
 		line1: '[Demo] 42 Race Course Road',
@@ -37,14 +36,14 @@ export const siteSettings: SeedDoc = {
 		{ _key: k(), platform: 'facebook', url: 'https://www.facebook.com/' }
 	],
 	organization: {
-		legalName: 'Spacecraft Associates Private Limited (demo name)',
+		legalName: 'Brick & Grid Private Limited (demo name)',
 		foundingYear: 2008,
 		priceRange: '₹₹₹'
 	},
 	features: { enablePlotSales: true, enableUnitInventory: true, showContactDock: true },
 	leadForms: {
 		consentText:
-			'I agree to be contacted by Spacecraft Associates by phone, WhatsApp or email about this enquiry, and I have read the privacy policy.',
+			'I agree to be contacted by Brick & Grid by phone, WhatsApp or email about this enquiry, and I have read the privacy policy.',
 		successTitle: 'Thank you — your enquiry is with us.',
 		successMessage:
 			'A member of our client team will call you within one working day. If it is urgent, message us on WhatsApp.',
@@ -71,8 +70,8 @@ export const siteSettings: SeedDoc = {
 	},
 	seo: {
 		...seo(
-			'Spacecraft Associates — Design-led construction & real estate',
-			'Apartments, villas, plots and commercial spaces designed, approved and built by one accountable team. Book a consultation or a site visit with Spacecraft Associates.'
+			'Brick & Grid — Design-led construction & real estate',
+			'Apartments, villas, plots and commercial spaces designed, approved and built by one accountable team. Book a consultation or a site visit with Brick & Grid.'
 		),
 		image: img('ramya_exterior_day')
 	}
@@ -113,7 +112,7 @@ export const navigation: SeedDoc = {
 			href: '/about',
 			description: 'Who we are and how we build',
 			children: [
-				{ _key: k(), label: 'About Spacecraft Associates', href: '/about' },
+				{ _key: k(), label: 'About Brick & Grid', href: '/about' },
 				{ _key: k(), label: 'Quality & specifications', href: '/quality-and-specifications' },
 				{ _key: k(), label: 'For landowners', href: '/for-landowners' },
 				{ _key: k(), label: 'Gallery', href: '/gallery' }
@@ -195,7 +194,7 @@ export const homePage: SeedDoc = {
 		coordinatesLabel: '11.0003° N · 76.9748° E'
 	},
 	about: {
-		eyebrow: 'About Spacecraft Associates',
+		eyebrow: 'About Brick & Grid',
 		heading: 'Space for future.',
 		intro:
 			'From personalized homes to premium villas, we bring design and execution together to create spaces built around your vision.',
@@ -206,7 +205,7 @@ export const homePage: SeedDoc = {
 				_key: k(),
 				label: 'Residential',
 				title: 'Homes that reflect your vision',
-				text: 'Every home deserves a design that is personal, purposeful, and built to last.\n\nAt Spacecraft Associates, we combine architectural creativity with practical construction knowledge to guide your project from concept to completion.',
+				text: 'Every home deserves a design that is personal, purposeful, and built to last.\n\nAt Brick & Grid, we combine architectural creativity with practical construction knowledge to guide your project from concept to completion.',
 				image: img('ramanan_exterior'),
 				cta: cta('Explore residential projects', '/projects', 'ghost')
 			},
@@ -242,7 +241,7 @@ export const homePage: SeedDoc = {
 	servicesHeading: 'One studio, every stage of the build.',
 	servicesIntro:
 		'Engage us for a single service or the entire journey. Either way, you deal with one team that carries responsibility across design, approvals and construction.',
-	pillarsHeading: 'Why owners choose Spacecraft Associates',
+	pillarsHeading: 'Why owners choose Brick & Grid',
 	pillarsIntro:
 		'Five commitments written into every agreement — and reviewed at every site meeting.',
 	pillars: [
@@ -275,7 +274,7 @@ export const homePage: SeedDoc = {
 	process: {
 		heading: 'From drawing board to door key.',
 		intro:
-			'Scroll through the seven stages every Spacecraft Associates project moves through. The same team, the same file, from the first line to the final walkthrough.',
+			'Scroll through the seven stages every Brick & Grid project moves through. The same team, the same file, from the first line to the final walkthrough.',
 		steps: [
 			{
 				_key: k(),
@@ -356,7 +355,7 @@ export const homePage: SeedDoc = {
 		secondaryCta: cta('Chat on WhatsApp', '/contact', 'secondary', 'whatsapp')
 	},
 	seo: seo(
-		'Spacecraft Associates — Design-led construction & real estate in Coimbatore',
+		'Brick & Grid — Design-led construction & real estate in Coimbatore',
 		'Apartments, villas, plots and commercial spaces designed, approved and built by one accountable team. Explore projects or book a site visit.'
 	)
 };

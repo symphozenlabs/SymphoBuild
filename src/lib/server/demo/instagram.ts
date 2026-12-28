@@ -51,7 +51,7 @@ export function demoInstagramFeed({
 			? null
 			: {
 					username: 'spacecraft_associates',
-					name: 'Spacecraft Associates',
+					name: 'Brick & Grid',
 					posts: 128,
 					followers: 2460
 				},

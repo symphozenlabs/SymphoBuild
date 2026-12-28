@@ -59,7 +59,7 @@ describe('GROQ queries (demo mode)', () => {
 		const r = await demoFetch<{ settings: { siteName: string }; projectOptions: unknown[] }>(
 			Q.LAYOUT_QUERY
 		);
-		expect(r.settings.siteName).toBe('Spacecraft Associates');
+		expect(r.settings.siteName).toBe('Brick & Grid');
 		expect(r.projectOptions.length).toBeGreaterThan(0);
 	});
 

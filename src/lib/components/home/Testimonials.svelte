@@ -23,7 +23,7 @@
 		<div class="lg:col-span-4">
 			<SectionHeading
 				id="testimonials-heading"
-				number="SA—06"
+				number="BG—06"
 				eyebrow="Owners & partners"
 				{heading}
 				size="md"

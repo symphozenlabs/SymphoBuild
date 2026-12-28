@@ -9,7 +9,7 @@
 @custom-variant wide (@media (min-width: 64rem) and (min-aspect-ratio: 5/4));
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Spacecraft Associates — design tokens
+   Brick & Grid — design tokens
    "Drawing to building": ink on white, with a copper redline and sage. Every token below is available as a Tailwind
    utility (e.g. bg-ink-900, text-copper-600, font-display, ease-out-expo).
    ─────────────────────────────────────────────────────────────────────────── */
@@ -216,7 +216,7 @@
 		@apply mx-auto w-full max-w-[96rem] px-gutter;
 	}
 
-	/* Drawing-sheet label, e.g. "SA—03 · Services" */
+	/* Drawing-sheet label, e.g. "BG—03 · Services" */
 	.sheet-label {
 		@apply inline-flex items-center gap-3 text-label text-ink-500 uppercase;
 	}

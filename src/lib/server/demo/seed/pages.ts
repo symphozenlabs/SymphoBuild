@@ -34,7 +34,7 @@ const page = (i: PageInput): SeedDoc => ({
 	hero: { _type: 'pageHero', ...i.hero },
 	sections: (i.sections ?? []).map((s) => ({ _key: k(), ...(s as object) })),
 	seo: {
-		...seo(i.seoTitle ?? `${i.title} — Spacecraft Associates`, i.seoDescription),
+		...seo(i.seoTitle ?? `${i.title} — Brick & Grid`, i.seoDescription),
 		...(i.noIndex ? { noIndex: true } : {})
 	}
 });
@@ -62,7 +62,7 @@ export const pages: SeedDoc[] = [
 				'Residences and workplaces by our studio. Design views are marked as such; everything else was photographed on site.'
 		},
 		seoDescription:
-			'Residences and commercial interiors by Spacecraft Associates: design views and photographs of finished homes, kitchens, ceilings and offices.'
+			'Residences and commercial interiors by Brick & Grid: design views and photographs of finished homes, kitchens, ceilings and offices.'
 	}),
 	page({
 		id: 'services',
@@ -71,7 +71,7 @@ export const pages: SeedDoc[] = [
 			eyebrow: 'What we do',
 			heading: 'Seven services. One accountable team.',
 			intro:
-				'Engage Spacecraft Associates for a single stage or the complete journey — from land advice and architecture to approvals, construction and interiors.'
+				'Engage Brick & Grid for a single stage or the complete journey — from land advice and architecture to approvals, construction and interiors.'
 		},
 		sections: [
 			{
@@ -84,7 +84,7 @@ export const pages: SeedDoc[] = [
 			}
 		],
 		seoDescription:
-			'Turnkey construction, architecture, interiors, project management, estimation, plan approvals and land advisory from Spacecraft Associates.'
+			'Turnkey construction, architecture, interiors, project management, estimation, plan approvals and land advisory from Brick & Grid.'
 	}),
 	page({
 		id: 'insights',
@@ -95,7 +95,7 @@ export const pages: SeedDoc[] = [
 			intro: 'Practical writing on construction, design and buying a home.'
 		},
 		seoDescription:
-			'Articles on construction quality, design and homebuying from the Spacecraft Associates team.'
+			'Articles on construction quality, design and homebuying from the Brick & Grid team.'
 	}),
 	page({
 		id: 'gallery',
@@ -107,7 +107,7 @@ export const pages: SeedDoc[] = [
 				'Kitchens, ceilings, stairs, joinery and offices photographed on site, alongside the homes on our drawing board.'
 		},
 		seoDescription:
-			'Photographs of homes and offices finished by Spacecraft Associates: kitchens, ceilings, living rooms, joinery and work in progress.'
+			'Photographs of homes and offices finished by Brick & Grid: kitchens, ceilings, living rooms, joinery and work in progress.'
 	}),
 
 	/* ── About ────────────────────────────────────────────────────────────── */
@@ -115,7 +115,7 @@ export const pages: SeedDoc[] = [
 		id: 'about',
 		title: 'About',
 		hero: {
-			eyebrow: 'About Spacecraft Associates · Space for future',
+			eyebrow: 'About Brick & Grid · Space for future',
 			heading: 'Thoughtfully designed. Precisely built.',
 			intro:
 				'We specialize in creating distinctive residences through thoughtful architectural design, engineering expertise, and carefully coordinated construction.',
@@ -131,7 +131,7 @@ export const pages: SeedDoc[] = [
 						'Every home deserves a design that is personal, purposeful, and built to last. From personalized homes to premium villas, we bring design and execution together to create spaces built around your vision.'
 					),
 					p(
-						'At Spacecraft Associates, we combine architectural creativity with practical construction knowledge to guide your project from concept to completion.'
+						'At Brick & Grid, we combine architectural creativity with practical construction knowledge to guide your project from concept to completion.'
 					)
 				),
 				image: img('ramanan_exterior'),
@@ -163,7 +163,7 @@ export const pages: SeedDoc[] = [
 						'Our founder’s first project was a family home. Alongside the keys, the owners received a file with every drawing, test report and invoice. They said it was the file, more than the house, that made them trust us.'
 					),
 					p(
-						'That file became a habit, and the habit became a practice. Today every Spacecraft Associates project — an apartment tower or a single villa — is documented the same way.'
+						'That file became a habit, and the habit became a practice. Today every Brick & Grid project — an apartment tower or a single villa — is documented the same way.'
 					)
 				),
 				image: img('curved_kitchen_hall'),
@@ -325,7 +325,7 @@ export const pages: SeedDoc[] = [
 			}
 		],
 		seoDescription:
-			'The story, leadership, values and capabilities behind Spacecraft Associates, a design-led construction and real-estate practice in Coimbatore.'
+			'The story, leadership, values and capabilities behind Brick & Grid, a design-led construction and real-estate practice in Coimbatore.'
 	}),
 
 	/* ── Quality & specifications ─────────────────────────────────────────── */
@@ -452,7 +452,7 @@ export const pages: SeedDoc[] = [
 			}
 		],
 		seoDescription:
-			'Spacecraft Associates construction standards: soil investigation, structural design, waterproofing, safety, sustainability, workmanship and material specifications.'
+			'Brick & Grid construction standards: soil investigation, structural design, waterproofing, safety, sustainability, workmanship and material specifications.'
 	}),
 
 	/* ── For landowners ───────────────────────────────────────────────────── */
@@ -463,7 +463,7 @@ export const pages: SeedDoc[] = [
 			eyebrow: 'Joint development',
 			heading: 'Your land, developed with you — not just on it.',
 			intro:
-				'Partner with Spacecraft Associates to turn a plot you own into homes or workplaces. We design, approve, fund and build; you share in the result.',
+				'Partner with Brick & Grid to turn a plot you own into homes or workplaces. We design, approve, fund and build; you share in the result.',
 			image: img('ramanan_driveway')
 		},
 		sections: [
@@ -557,7 +557,7 @@ export const pages: SeedDoc[] = [
 			}
 		],
 		seoDescription:
-			'Joint development and land partnership with Spacecraft Associates: how it works, the benefits for landowners, and a simple eligibility form.'
+			'Joint development and land partnership with Brick & Grid: how it works, the benefits for landowners, and a simple eligibility form.'
 	}),
 
 	/* ── Buyer's guide ────────────────────────────────────────────────────── */
@@ -611,7 +611,7 @@ export const pages: SeedDoc[] = [
 			}
 		],
 		seoDescription:
-			'Contact Spacecraft Associates — address, phone, WhatsApp, business hours, service areas and a consultation booking form.'
+			'Contact Brick & Grid — address, phone, WhatsApp, business hours, service areas and a consultation booking form.'
 	}),
 
 	/* ── Legal ────────────────────────────────────────────────────────────── */
@@ -656,7 +656,7 @@ export const pages: SeedDoc[] = [
 			}
 		],
 		seoDescription:
-			'How Spacecraft Associates collects, uses and protects personal information submitted through this website.'
+			'How Brick & Grid collects, uses and protects personal information submitted through this website.'
 	}),
 	page({
 		id: 'terms',
@@ -682,12 +682,12 @@ export const pages: SeedDoc[] = [
 					),
 					h2('Intellectual property'),
 					p(
-						'Text, drawings and images on this website belong to Spacecraft Associates or its licensors and may not be reproduced without permission.'
+						'Text, drawings and images on this website belong to Brick & Grid or its licensors and may not be reproduced without permission.'
 					)
 				)
 			}
 		],
-		seoDescription: 'Terms governing the use of the Spacecraft Associates website.'
+		seoDescription: 'Terms governing the use of the Brick & Grid website.'
 	}),
 	page({
 		id: 'thank-you',
@@ -706,7 +706,7 @@ export const pages: SeedDoc[] = [
 				secondaryCta: cta('Read the buyer’s guide', '/buyers-guide', 'secondary')
 			}
 		],
-		seoDescription: 'Thank you for contacting Spacecraft Associates.',
+		seoDescription: 'Thank you for contacting Brick & Grid.',
 		noIndex: true
 	})
 ];

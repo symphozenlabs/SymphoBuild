@@ -47,7 +47,7 @@ const leadList = (S: StructureBuilder, title: string, filter: string) =>
 
 export const structure: StructureResolver = (S) =>
 	S.list()
-		.title('Spacecraft Associates')
+		.title('Brick & Grid')
 		.items([
 			S.listItem()
 				.title('Leads')

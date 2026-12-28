@@ -9,7 +9,7 @@ const singletonTypes = new Set(SINGLETONS.map((s) => s.type));
 
 export default defineConfig({
 	name: 'spacecraft-associates',
-	title: 'Spacecraft Associates',
+	title: 'Brick & Grid',
 	projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id',
 	dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 

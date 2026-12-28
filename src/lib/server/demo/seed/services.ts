@@ -39,7 +39,7 @@ function service(s: ServiceInput): SeedDoc {
 		relatedProjects: refs(s.projects ?? []),
 		faqs: refs(s.faqs ?? []),
 		enquiryInterest: s.interest,
-		seo: seo(`${s.title} — Spacecraft Associates`, s.summary)
+		seo: seo(`${s.title} — Brick & Grid`, s.summary)
 	};
 }
 

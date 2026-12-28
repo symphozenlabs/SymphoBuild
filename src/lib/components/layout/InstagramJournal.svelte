@@ -107,7 +107,7 @@
 	>
 		<header class="flex flex-col self-start lg:sticky lg:top-28 lg:col-span-4">
 			<p class="sheet-label">
-				<span class="text-copper-400">SA—IG</span><span>Site journal</span>
+				<span class="text-copper-400">BG—IG</span><span>Site journal</span>
 			</p>
 			<h2
 				id="journal-heading"
@@ -139,7 +139,7 @@
 					{:else}
 						<span
 							class="grid size-10 place-items-center rounded-full border border-copper-400/60 text-copper-300"
-							aria-hidden="true">SA</span
+							aria-hidden="true">BG</span
 						>
 					{/if}
 					<div class="min-w-0">

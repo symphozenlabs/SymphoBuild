@@ -28,7 +28,7 @@
 		<div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
 			<SectionHeading
 				id="about-heading"
-				number="SA—02"
+				number="BG—02"
 				eyebrow={about.eyebrow ?? 'About us'}
 				heading={about.heading}
 				intro={about.intro}

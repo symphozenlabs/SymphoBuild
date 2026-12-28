@@ -34,7 +34,7 @@
 		{/if}
 		<div class="grid gap-10 border-b border-limestone-100/12 pt-section-sm pb-10 lg:grid-cols-12">
 			<div class="lg:col-span-5">
-				<Logo name={settings.siteName} layout="stacked" class="w-40 text-limestone-50 sm:w-44" />
+				<Logo name={settings.siteName} class="w-56 sm:w-64" />
 				{#if footer?.statement}
 					<p class="mt-8 max-w-[26ch] font-display text-display-md text-limestone-50" use:reveal>
 						{footer.statement}

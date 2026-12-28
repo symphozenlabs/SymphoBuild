@@ -8,7 +8,7 @@ export const load = async () => {
 	const data = await sanityFetch<LayoutData>(LAYOUT_QUERY);
 	return {
 		...data,
-		settings: data.settings ?? { siteName: 'Spacecraft Associates' },
+		settings: data.settings ?? { siteName: 'Brick & Grid' },
 		siteUrl: getEnv().PUBLIC_SITE_URL,
 		demoMode: isDemoMode(),
 		/** The footer site journal loads its posts in the browser, only when this is set. */
