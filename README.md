@@ -45,7 +45,7 @@ All tokens live in [`src/routes/layout.css`](src/routes/layout.css) as Tailwind 
 
 ### Signature moment: the construction story
 
-The home page hero and the "From drawing board to door key" timeline share one sticky stage showing a 35-second photoreal 1080p construction film ([`static/hero/`](static/hero/), generated with Higgsfield and upscaled with FLUX.3 Upscale). Scrolling scrubs the film, so the building goes up as visitors move through the process steps managed in Sanity:
+The home page hero and the "From drawing board to door key" timeline share one sticky stage showing a 48-second photoreal construction film ([`static/hero/`](static/hero/), cut from `Spacecraft.mp4`, a 720p master scaled to 1080p for large screens). Scrolling scrubs the film, so the building goes up as visitors move through the process steps managed in Sanity:
 
 1. Printed drawings on a table at the site at first light (design).
 2. The camera rises to the plot, marked out in lime powder and pegs (approvals).

@@ -509,7 +509,7 @@
 
 <style>
 	/* Scroll distance per second of film, with a floor so short stages can still be read. The
-	   villa film is slow and long (65 s), so a screen of scrolling plays about 8 s of it. */
+	   villa film is slow and long (48 s), so a screen of scrolling plays about 8 s of it. */
 	.story-step {
 		min-height: max(90svh, calc(var(--seconds) * 13svh));
 	}

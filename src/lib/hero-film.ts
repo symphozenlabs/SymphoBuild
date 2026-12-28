@@ -1,18 +1,18 @@
 /**
- * Timeline of the home-page construction film (static/hero): a 3BHK villa, centred in frame,
- * made with Gemini video, edited into SpaceCraft-Final.mp4 and upscaled to 1080p. Wireframe
- * design on the empty plot → plot marked out → footings and concrete frame → brick walls →
- * finishes and a push-in to the porch → dusk, lights on (aftercare) → the family walks in
- * (handover). Scrolling through the process steps scrubs it; each step's `stage` (set in
+ * Timeline of the home-page construction film (static/hero): a two-storey street-front house,
+ * centred in frame, from Spacecraft.mp4 (720p, scaled to 1080p for the larger versions).
+ * Wireframe design on the empty plot → plot marked out → footings and concrete frame → brick
+ * walls → finishes and a push-in to the balcony → dusk, lights on (aftercare) → the family
+ * walks up to the gate (handover). Scrolling through the process steps scrubs it; each step's `stage` (set in
  * Sanity) picks its window below.
  */
 
 /** Bump when the film files are re-encoded so browsers and CDNs fetch the new versions. */
-const VERSION = '2026-12-24';
-const PREVIEW_VERSION = '2026-12-24';
+const VERSION = '2026-12-28';
+const PREVIEW_VERSION = '2026-12-28';
 
 export const FILM = {
-	duration: 65.5,
+	duration: 47.625,
 	width: 1920,
 	height: 1080,
 	poster: '/hero/hero-poster.jpg'
@@ -20,7 +20,7 @@ export const FILM = {
 
 const FPS = 24;
 /** Segment boundaries (frame numbers); must match CUTS in assets-src/hero-video/segments.sh. */
-const CUTS = [0, 228, 456, 682, 896, 1120, 1340, 1572];
+const CUTS = [0, 174, 246, 468, 720, 888, 984, 1143];
 
 /**
  * The film in stage-aligned pieces (keyframe every 16 frames). Each is downloaded on its own,
@@ -134,26 +134,26 @@ export const HERO_SPAN = 3;
 
 /** Film window (seconds) for each Sanity process stage. */
 export const STAGE_WINDOWS: Record<string, readonly [number, number]> = {
-	design: [HERO_SPAN, 9.5], // the wireframe villa standing on the empty plot
-	approvals: [9.5, 12], // wireframe fades, the plot is marked out
-	foundation: [12, 15], // footings and ground-floor columns
-	structure: [12, 19], // footings → full concrete frame (includes foundation unless that has its own step)
-	envelope: [19, 28.4], // brick walls go up
-	finishes: [28.4, 41], // cladding, louvers, lawn; the camera moves in to the porch
-	aftercare: [41, 55.8], // pull back to dusk as the lights come on
-	handover: [55.8, FILM.duration] // the family walks up the path and in at the door
+	design: [HERO_SPAN, 7.25], // the wireframe house standing on the empty plot
+	approvals: [7.25, 10.25], // wireframe fades, the plot is marked out
+	foundation: [10.25, 12.5], // footings and ground-floor columns
+	structure: [10.25, 19.5], // footings → full concrete frame (includes foundation unless that has its own step)
+	envelope: [19.5, 30], // brick walls go up
+	finishes: [30, 37], // cladding, louvers, gates; the camera moves in to the balcony
+	aftercare: [37, 41], // pull back to dusk as the lights come on
+	handover: [41, FILM.duration] // the family walks up to the gate, then the finished house
 };
 
 /** Stills taken from the film, used for reduced motion / data saver instead of scrubbing. */
 export const STILLS = [
 	{ src: '/hero/stage-0.jpg', at: 0.5 },
-	{ src: '/hero/stage-1.jpg', at: 8.5 },
-	{ src: '/hero/stage-2.jpg', at: 11.8 },
-	{ src: '/hero/stage-3.jpg', at: 17.6 },
-	{ src: '/hero/stage-4.jpg', at: 28.0 },
-	{ src: '/hero/stage-5.jpg', at: 40.5 },
-	{ src: '/hero/stage-6.jpg', at: 55.0 },
-	{ src: '/hero/stage-7.jpg', at: 65.4 }
+	{ src: '/hero/stage-1.jpg', at: 6 },
+	{ src: '/hero/stage-2.jpg', at: 9.5 },
+	{ src: '/hero/stage-3.jpg', at: 19 },
+	{ src: '/hero/stage-4.jpg', at: 29.5 },
+	{ src: '/hero/stage-5.jpg', at: 36.5 },
+	{ src: '/hero/stage-6.jpg', at: 40.5 },
+	{ src: '/hero/stage-7.jpg', at: 42.5 }
 ] as const;
 
 export type FilmWindow = readonly [number, number];
