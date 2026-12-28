@@ -99,7 +99,7 @@
 >
 	<div class="container-page flex h-header items-center justify-between gap-6">
 		<a href="/" class="relative z-10 shrink-0" aria-label="{settings.siteName} — home">
-			<Logo name={settings.siteName} logo={settings.logo} class="h-10 sm:h-11" />
+			<Logo name={settings.siteName} logo={settings.logo} class="h-10 sm:h-11 lg:h-10 xl:h-11" />
 		</a>
 
 		<nav aria-label="Main" class="hidden lg:block" {onfocusout}>
@@ -115,7 +115,7 @@
 								id="nav-trigger-{i}"
 								type="button"
 								class={cx(
-									'inline-flex min-h-11 items-center gap-1.5 rounded-pill px-4 text-[0.93rem] font-medium transition-colors hover:bg-current/8',
+									'inline-flex min-h-11 items-center gap-1.5 rounded-pill px-3 text-[0.93rem] font-medium transition-colors hover:bg-current/8 xl:px-4',
 									isActive(item.href) && 'text-copper-600 [.on-dark_&]:text-copper-300'
 								)}
 								aria-expanded={openIndex === i}
@@ -178,7 +178,7 @@
 							<a
 								href={item.href}
 								class={cx(
-									'inline-flex min-h-11 items-center rounded-pill px-4 text-[0.93rem] font-medium transition-colors hover:bg-current/8',
+									'inline-flex min-h-11 items-center rounded-pill px-3 text-[0.93rem] font-medium transition-colors hover:bg-current/8 xl:px-4',
 									isActive(item.href) && 'text-copper-600 [.on-dark_&]:text-copper-300'
 								)}
 								aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a
